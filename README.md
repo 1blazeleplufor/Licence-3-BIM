@@ -10,3 +10,7 @@ Mes cours et fiches de révision : https://1blazeleplufor.github.io/Licence-3-BI
 - [Management](https://1blazeleplufor.github.io/Licence-3-BIM/management/)
 - [Convertisseurs statiques : fiches de cours et TD animés](https://1blazeleplufor.github.io/Licence-3-BIM/convertisseurs-statiques/)
 - [Convertisseurs statiques : cours débutant](https://1blazeleplufor.github.io/Licence-3-BIM/convertisseurs-statiques-debutant/)
+
+## Cours pour interro
+
+- [Dimensionnement d’une installation CFO (US 2.2)](https://1blazeleplufor.github.io/Licence-3-BIM/interro/dimensionnement-cfo/) : cours interactif, calculateurs, exercices générés, QCM, entraînement Elium, Canéco, interro blanche

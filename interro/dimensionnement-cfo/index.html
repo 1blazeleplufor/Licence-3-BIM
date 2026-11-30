@@ -1,0 +1,592 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sommaire · Dimensionnement CFO</title><style>:root{--bg:#f5f6f8;--card:#fff;--ink:#1c2230;--muted:#5c6577;--line:#dde1e8;--blue:#2f6fd6;--green:#1d9a52;--red:#d43f3f;--orange:#df8516;--violet:#7a4cc2;--teal:#138a8a;--el:#d22a2a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+nav .in{max-width:1180px;margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+nav .brand{font-weight:750;font-size:14px;margin-right:10px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+nav a{font-size:13px;text-decoration:none;color:var(--ink);padding:5px 9px;border-radius:8px;white-space:nowrap}
+nav a:hover{background:#f0f2f5}
+nav a.cur{background:var(--ink);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:18px 20px 60px;overflow-wrap:break-word}
+section{margin-bottom:30px}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:650}
+h1{font-size:30px;margin:2px 0 8px;letter-spacing:-.01em;line-height:1.2}
+h2{font-size:22px;margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+h2 .n{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:8px;background:var(--ink);color:#fff;font-size:15px}
+h3{font-size:17px;margin:18px 0 6px}
+.lead{color:var(--muted);font-size:17px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:16px}
+p{margin:8px 0}ul,ol{margin:6px 0;padding-left:22px}li{margin:4px 0}
+.box{border-left:4px solid var(--ink);background:#f7f8fa;padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.box.green{border-color:var(--green);background:#eef8f2}.box.orange{border-color:var(--orange);background:#fff7ec}
+.box.violet{border-color:var(--violet);background:#f4effb}.box.blue{border-color:var(--blue);background:#eef3fd}
+.box.red{border-color:var(--red);background:#fdeeee}
+.box b.t{display:block;margin-bottom:2px}
+.essentiel{background:linear-gradient(135deg,#1c2230,#2c3650);color:#fff;border-radius:14px;padding:14px 18px;margin:12px 0}
+.essentiel b.t{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9fb4ff;margin-bottom:4px}
+.essentiel li{margin:3px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f3f4f7;font-weight:650}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.formula{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1.18em;text-align:center;padding:10px 12px;margin:10px 0;background:#f4f7fd;border:1px solid #d9e3f7;border-radius:10px;overflow-x:auto}
+.formula small{display:block;font-family:system-ui,sans-serif;font-size:.68em;color:var(--muted);margin-top:3px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}
+.toc a{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 11px;text-decoration:none;color:var(--ink)}
+.toc a:hover{background:#f0f2f5}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+a.ch{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:transform .12s,box-shadow .12s;position:relative}
+a.ch:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(30,40,70,.09)}
+a.ch .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;margin-bottom:6px}
+a.ch b{display:block;font-size:16.5px}
+a.ch span{display:block;color:var(--muted);font-size:14px;margin-top:3px}
+a.ch .st{position:absolute;top:12px;right:12px;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:#eef0f4;color:var(--muted)}
+a.ch .st.ok{background:#dcf3e5;color:#14753d}
+.bar{height:10px;background:#e6e9ef;border-radius:99px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+/* QCM */
+.qq{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fff}
+.qq p{margin:0 0 6px;font-weight:600}
+.qq label{display:block;padding:5px 8px;border-radius:6px;cursor:pointer;font-size:14.5px}
+.qq label:hover{background:#f4f5f8}
+.qq label.good{background:#dcf3e5}.qq label.bad{background:#fbe0e0}
+.qq .why{display:none;margin-top:6px;font-size:14px;border-left:3px solid var(--violet);padding-left:10px}
+.qq.ok .why,.qq.no .why{display:block}
+.score{font-size:14.5px;margin-top:6px}
+button,.btn{font:inherit;font-size:13.5px;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:8px;padding:6px 13px;cursor:pointer;text-decoration:none;display:inline-block}
+button.go,.btn.go{background:var(--ink);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+/* Exercices générés */
+.gen{border:2px solid #cfd8ea;border-radius:14px;padding:14px 16px;background:#fff;margin:16px 0}
+.gen .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.gen .head b{font-size:15.5px}
+.gen .tag{font-size:12px;font-weight:700;color:var(--blue);background:#e8effc;border-radius:99px;padding:2px 9px}
+.gen .stmt{margin:8px 0;background:#f7f8fa;border-radius:10px;padding:10px 12px}
+.gen .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:10px 0}
+.gen label{font-size:12.5px;color:var(--muted);display:block}
+.gen input,.gen select,.calc input,.calc select{width:100%;font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.gen input.good{border-color:var(--green);background:#eef8f2}.gen input.bad{border-color:var(--red);background:#fdeeee}
+.gen .act{display:flex;gap:8px;flex-wrap:wrap}
+.gen .res{font-size:14.5px;margin-top:8px;font-weight:600}
+.gen .corr{display:none;margin-top:10px;border-left:4px solid var(--green);background:#f3faf6;border-radius:0 10px 10px 0;padding:8px 14px;font-size:14.5px}
+.gen.show .corr{display:block}
+/* Calculateurs */
+.calc{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;margin:14px 0}
+.calc h4{margin:0 0 8px;font-size:16px}
+.calc .in{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 14px;margin-bottom:10px}
+.calc label{font-size:12.5px;color:var(--muted);display:block}
+.calc .out{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.calc .out div{background:#f7f8fa;border-radius:8px;padding:6px 10px}
+.calc .out span{display:block;color:var(--muted);font-size:11.5px}
+.calc .out b{font-size:16.5px;font-variant-numeric:tabular-nums}
+.calc .steps{font-size:14px;background:#f7f8fa;border-radius:10px;padding:8px 12px;margin-top:10px}
+.calc .note{font-size:14px;margin-top:8px;font-weight:650}
+.ok{color:var(--green)}.bad{color:var(--red)}
+.calc table input{padding:4px 6px;font-size:14px}
+/* Flashcards */
+.flash{display:flex;flex-direction:column;align-items:center;gap:8px;margin:14px 0}
+.fc{width:100%;max-width:520px;min-height:160px;border-radius:16px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;text-align:center;padding:18px;cursor:pointer;font-size:17px;box-shadow:0 4px 14px rgba(30,40,70,.06);user-select:none}
+.fc.back{background:#f4effb;border-color:#d8c9f2}
+.fc small{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+/* Vidéos */
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+a.vid{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+a.vid:hover{background:#fafbfd}
+a.vid .pl{flex:none;width:34px;height:24px;border-radius:7px;background:#e33;display:grid;place-items:center;color:#fff;font-size:12px;margin-top:2px}
+a.vid .pl.doc{background:var(--blue)}
+a.vid b{display:block;font-size:14.5px;line-height:1.35}
+a.vid span{font-size:12.5px;color:var(--muted)}
+/* SLT */
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:10px;overflow:hidden;margin:6px 0}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--ink)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ink);color:#fff}
+figure{margin:12px 0}
+figure svg{width:100%;height:auto;max-width:700px;display:block;background:#fcfcfd;border:1px solid var(--line);border-radius:10px}
+figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+/* Elium */
+.el-win{border:1px solid #9aa3b5;border-radius:10px;overflow:hidden;background:#e9eaec;margin:12px 0}
+.el-title{background:#fff;font-size:12px;padding:4px 10px;color:#444;border-bottom:1px solid #ccc}
+.el-bar{display:flex;flex-wrap:wrap;gap:3px;padding:8px}
+.el-bar button{background:#2a2a2a;color:#fff;border:0;border-radius:3px;font-size:12px;padding:6px 9px;line-height:1.15}
+.el-bar button.on{background:var(--el)}
+.el-bar button.done{box-shadow:inset 0 -3px 0 #4cd07a}
+.el-body{background:#fff;margin:0 8px 8px;border-radius:6px;padding:12px 14px;min-height:150px;font-size:14.5px}
+.el-body h4{margin:0 0 6px;color:var(--el)}
+.el-status{background:#111;color:#fff;font-size:12px;padding:4px 10px}
+.mission{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 16px;margin:14px 0}
+.mission h3{margin:4px 0 8px}
+.mission .lvl{font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:#fde7e7;color:#b02a2a}
+.chk{list-style:none;padding:0}
+.chk li{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:8px}
+.chk li:hover{background:#f6f7f9}
+.chk input{margin-top:5px;width:17px;height:17px;flex:none}
+.chk li.done span{color:var(--muted);text-decoration:line-through}
+.chk .hint{display:block;font-size:13px;color:var(--violet)}
+.done-ch{display:flex;align-items:center;gap:10px;background:#eef8f2;border:1px solid #bfe6cf;border-radius:12px;padding:10px 14px;margin:24px 0;font-weight:650;cursor:pointer}
+.done-ch input{width:20px;height:20px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:24px 0 0;flex-wrap:wrap}
+.pn a{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px}
+.timer{position:sticky;top:52px;z-index:5;background:#1c2230;color:#fff;border-radius:12px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.timer b{font-size:20px;font-variant-numeric:tabular-nums}
+.small{font-size:13.5px;color:var(--muted)}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
+[hidden]{display:none!important}
+@media (max-width:700px){
+ body{font-size:15.5px}
+ nav .in{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px;gap:2px;scrollbar-width:none}
+ nav .in::-webkit-scrollbar{display:none}
+ main{padding:12px 12px 40px}
+ h1{font-size:23px}h2{font-size:19px}
+ .card,.calc,.gen,.mission{padding:12px}
+ .formula{font-size:1.02em}
+ .timer{top:46px}
+}
+@media print{nav,.gen .act,.timer{display:none!important}}
+</style></head><body><nav><div class="in"><a class="brand" href="index.html">Dimensionnement CFO</a><a href="01-slt.html">1 · SLT</a><a href="02-bilan.html">2 · Bilan</a><a href="03-cables.html">3 · Câbles</a><a href="04-chute-tension.html">4 · ΔU</a><a href="05-icc-disjoncteurs.html">5 · Icc & disj.</a><a href="06-collectif-irve.html">6 · Collectif & IRVE</a><a href="07-elium.html">7 · Elium</a><a href="08-caneco.html">8 · Canéco</a><a href="09-interro-blanche.html">Interro blanche</a><a href="formulaire.html">Formulaire</a><a href="../../index.html" style="margin-left:auto">⌂ Tous les cours</a></div></nav><main>
+<div class="kicker">Cours pour interro · US 2.2</div>
+<h1>Dimensionner une installation CFO</h1>
+<p class="lead">Tout le module en version interactive : cours court, calculateurs, exercices générés au hasard avec correction, QCM, flashcards, entraînement Elium et interro blanche chronométrée. Ta progression est gardée sur cet appareil.</p>
+<div class="card"><b>Ta progression</b><div class="bar" id="prog"><i></i></div><div class="small" id="progtxt"></div></div>
+<div class="essentiel"><b class="t">La méthode en une ligne</b>Récepteurs → bilan de puissance → IB → protection In → section (Iz) → chute de tension → Icc maxi (pouvoir de coupure) → Icc mini (Lmax) → sélectivité → validation au logiciel (Canéco BT en NF C 15-100, Elium en NF C 14-100).</div>
+<h2>Les chapitres</h2>
+<div class="cards"><a class="ch" href="01-slt.html"><span class="num">1</span><span class="st" data-st="slt">À faire</span><b>Schémas de liaison à la terre</b><span>TT, TN, IT, Id, Uc, Lmax</span></a><a class="ch" href="02-bilan.html"><span class="num">2</span><span class="st" data-st="bilan">À faire</span><b>Bilan de puissance</b><span>Pabs, ku, ks, réserve, IB, choix de la source</span></a><a class="ch" href="03-cables.html"><span class="num">3</span><span class="st" data-st="cables">À faire</span><b>Section des câbles</b><span>IB ≤ In ≤ Iz, facteurs K, tableau E</span></a><a class="ch" href="04-chute-tension.html"><span class="num">4</span><span class="st" data-st="du">À faire</span><b>Chute de tension</b><span>Formules, limites 3 / 5 / 6 / 8 %</span></a><a class="ch" href="05-icc-disjoncteurs.html"><span class="num">5</span><span class="st" data-st="icc">À faire</span><b>Icc et disjoncteurs</b><span>Impédances, PdC, courbes, sélectivité</span></a><a class="ch" href="06-collectif-irve.html"><span class="num">6</span><span class="st" data-st="coll">À faire</span><b>Logement collectif & IRVE</b><span>NF C 14-100, foisonnement, PIRVE, Chilly</span></a><a class="ch" href="07-elium.html"><span class="num">7</span><span class="st" data-st="elium">À faire</span><b>Entraînement Elium</b><span>Simulateur d’écrans + 4 missions guidées</span></a><a class="ch" href="08-caneco.html"><span class="num">8</span><span class="st" data-st="caneco">À faire</span><b>Canéco BT</b><span>Démarche, critères, grille du partiel</span></a>
+<a class="ch" href="09-interro-blanche.html"><span class="num">★</span><b>Interro blanche</b><span>Exercices au hasard + QCM, chrono, note sur 20</span></a>
+<a class="ch" href="formulaire.html"><span class="num">Σ</span><b>Formulaire + flashcards</b><span>Toutes les formules et tables sur une page</span></a></div>
+<h2>Comment réviser avec ce site</h2>
+<ol class="steps" style="padding-left:20px">
+<li>Lis le bloc noir « L’essentiel » en haut de chaque chapitre.</li>
+<li>Joue avec le calculateur : change une valeur et regarde ce qui bouge.</li>
+<li>Fais au moins 3 exercices générés par chapitre, sans regarder la correction avant d’avoir vérifié.</li>
+<li>Termine par le QCM du chapitre, puis coche « J’ai compris ».</li>
+<li>La veille de l’interro : formulaire + flashcards, puis une interro blanche de 30 min.</li>
+</ol>
+<div class="box blue"><b class="t">Ce qui sert de base</b>Tes documents du dossier « US 2.2 Dimensionnement d’une installation CFO » (cours SLT, réseau de distribution BT, C4 à C6, TD convoyeurs, Chilly-Mazarin, Châtenay-Malabry, tuto Elium 4.1, grille et partiel Canéco). Les valeurs de tableaux sont des extraits : pour un projet réel, vérifie toujours dans la norme.</div>
+<div class="pn"><span></span><a href="01-slt.html">1 · SLT →</a></div><footer>L3 pro BIM · US 2.2 Dimensionnement d’une installation CFO · cours de révision interactif</footer></main><script>'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const f = (x, d = 2) => (Number.isFinite(x) ? x.toLocaleString('fr-FR', { maximumFractionDigits: d }) : '—');
+const rnd = (a, b, step = 1) => Math.round((a + Math.random() * (b - a)) / step) * step;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const num = v => parseFloat(String(v).replace(/\s/g, '').replace(',', '.'));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('cfo-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('cfo-' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const box = (label, val, unit = '') => `<div><span>${label}</span><b>${val}${unit ? ' ' + unit : ''}</b></div>`;
+const SQ3 = Math.sqrt(3);
+
+/* ===== Données normatives (extraits utilisés dans le cours) ===== */
+const IZ_E = [[1.5, 23], [2.5, 32], [4, 42], [6, 54], [10, 75], [16, 100], [25, 127], [35, 158], [50, 192], [70, 246], [95, 298], [120, 346], [150, 399], [185, 456], [240, 538]];
+const KTEMP_PR = { 20: 1.08, 25: 1.04, 30: 1, 35: 0.96, 40: 0.91, 45: 0.87, 50: 0.82 };
+const KGROUP_E = { 1: 1, 2: 0.88, 3: 0.82, 4: 0.79, 6: 0.76, 9: 0.73 };
+const CALIBRES = [2, 3, 6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320, 400, 500, 630, 800, 1000, 1250, 1600];
+const TRANSFO = { 250: [9.2, 26.7], 400: [5.1, 16.9], 630: [2.9, 10.8], 800: [2.9, 12.9], 1000: [2.3, 10.3], 1250: [1.8, 8.3], 1600: [1.4, 6.5] };
+const FOIS = [[2, 1], [5, 0.78], [10, 0.63], [15, 0.53], [20, 0.49], [25, 0.46], [30, 0.44], [35, 0.42], [40, 0.41], [50, 0.40]];
+const nextCal = ib => CALIBRES.find(c => c >= ib - 1e-9);
+const secFor = iz => (IZ_E.find(([, v]) => v >= iz - 1e-9) || [NaN, NaN]);
+const coefFois = n => { let c = 1; for (const [m, v] of FOIS) if (n >= m) c = v; return c; };
+const pirve = n => n < 10 ? 7.4 : n <= 20 ? 15 : n <= 40 ? 22 : n <= 100 ? 30 + 6 * Math.max(0, n - 50) / 10 : n <= 200 ? 60 + 3.6 * (n - 100) / 10 : 96 + 0.2 * (n - 200);
+
+/* ===== QCM ===== */
+const QCM = {
+  slt: [
+    { q: 'Dans « TN », la 2e lettre N signifie :', o: ['Les masses sont reliées au neutre', 'Le neutre est isolé', 'Le neutre est relié à la terre'], a: 0, why: '1re lettre = le neutre, 2e lettre = les masses. N : masses reliées au neutre (par le PE ou le PEN).' },
+    { q: 'Chez un abonné Enedis en basse tension, le SLT est :', o: ['TN-C', 'TT', 'IT'], a: 1, why: 'Le réseau public BT est toujours en TT. TN et IT exigent un poste de transformation privé.' },
+    { q: 'En TT, Rn = 10 Ω, Ru = 20 Ω, V0 = 230 V. Le courant de défaut vaut :', o: ['7,7 A', '23 A', '1 022 A'], a: 0, why: 'Id = 230 / (10 + 20) = 7,7 A. Trop faible pour un disjoncteur : il faut un DDR.' },
+    { q: 'En TT avec un DDR 30 mA, la prise de terre doit être au maximum de :', o: ['50 Ω', '167 Ω', '1 667 Ω'], a: 2, why: 'Ru ≤ UL / IΔn = 50 / 0,03 = 1 667 Ω.' },
+    { q: 'En TN, qui coupe un défaut d’isolement ?', o: ['Le DDR obligatoirement', 'La partie magnétique du disjoncteur', 'Le CPI'], a: 1, why: 'Le défaut devient un court-circuit phase–PE : le courant est fort, le magnétique déclenche (si L ≤ Lmax).' },
+    { q: 'Le PEN est interdit en dessous de :', o: ['2,5 mm² Cu', '10 mm² Cu', '35 mm² Cu'], a: 1, why: 'TN-C interdit sous 10 mm² cuivre (16 mm² alu) : on passe en TN-S.' },
+    { q: 'En IT, au premier défaut :', o: ['On coupe tout de suite', 'Le CPI signale, on ne coupe pas', 'Le transformateur saute'], a: 1, why: 'Le courant est quasi nul : pas de danger. On cherche le défaut avant qu’un 2e n’arrive.' },
+    { q: 'Pour calculer Lmax en TN, on prend le seuil magnétique :', o: ['Le plus bas de la courbe', 'Le plus haut de la courbe', 'La moyenne'], a: 1, why: 'Cas le plus défavorable : courbe C → 10 In. Si ça déclenche à 10 In, ça déclenche toujours.' },
+    { q: 'Temps de coupure maximal en TN sous 230 V (UL = 50 V) :', o: ['0,4 s', '5 s', '0,02 s'], a: 0, why: 'Tableau de la norme : 230 V → 0,4 s (0,2 s si UL = 25 V).' }
+  ],
+  bilan: [
+    { q: 'Un moteur de 15 kW plaque, η = 0,94. La puissance absorbée vaut :', o: ['14,1 kW', '15 kW', '15,96 kW'], a: 2, why: 'La plaque donne la puissance utile. Pabs = 15 / 0,94 = 15,96 kW.' },
+    { q: 'ku s’applique :', o: ['À chaque récepteur', 'À chaque tableau', 'Seulement aux prises'], a: 0, why: 'ku = utilisation d’un récepteur. ks = simultanéité d’un groupe (tableau).' },
+    { q: 'Un tableau de 6 circuits sans autre info : ks ≈', o: ['0,9', '0,7', '0,4'], a: 1, why: '2–3 circuits : 0,9 ; 4–5 : 0,8 ; 6–9 : 0,7 ; 10 et plus : 0,6.' },
+    { q: 'Pour additionner des récepteurs de cos φ différents, on somme :', o: ['Les S', 'Les P et les Q séparément', 'Les cos φ'], a: 1, why: 'P et Q s’additionnent. Ensuite S = √(P² + Q²).' },
+    { q: 'Une réserve de 20 % se traduit par :', o: ['× 0,8', '× 1,2', '+ 20 kVA'], a: 1, why: 'On multiplie la puissance foisonnée par 1,2.' },
+    { q: 'Courant d’un récepteur triphasé de 18,13 kVA sous 400 V :', o: ['26,2 A', '45,3 A', '78,8 A'], a: 0, why: 'I = S / (√3 × U) = 18 130 / 692,8 = 26,2 A.' },
+    { q: 'Au-delà de 250 kVA, on raccorde généralement :', o: ['En BT puissance limitée', 'En BT puissance surveillée', 'En HTA avec poste privé'], a: 2, why: '≤ 36 kVA : puissance limitée ; 36–250 kVA : puissance surveillée ; > 250 kVA : HTA.' },
+    { q: 'Pour les prises de courant, ks vaut souvent :', o: ['1', '0,1 à 0,2', '0,6'], a: 1, why: 'Peu de prises utilisées en même temps à pleine charge.' }
+  ],
+  cables: [
+    { q: 'La règle de base est :', o: ['IB ≤ In ≤ Iz', 'In ≤ IB ≤ Iz', 'Iz ≤ In ≤ IB'], a: 0, why: 'La protection laisse passer IB et protège le câble (In ≤ Iz).' },
+    { q: 'Le courant à chercher dans le tableau est :', o: ['I′z = In × K', 'I′z = In / K', 'I′z = IB × 1,45'], a: 1, why: 'K < 1 dégrade le câble : il faut un câble « de tableau » plus gros, donc on divise.' },
+    { q: 'Câble multiconducteur sur chemin de câbles perforé :', o: ['Méthode B', 'Méthode E', 'Méthode D'], a: 1, why: 'E = multiconducteur à l’air libre sur chemin perforé, tablette, échelle (mode 31).' },
+    { q: 'Câble PR à 40 °C ambiant : facteur température ≈', o: ['1,08', '1,00', '0,91'], a: 2, why: 'Référence 30 °C = 1. Plus chaud → le câble évacue moins → 0,91 à 40 °C.' },
+    { q: 'Le facteur neutre 0,86 s’applique :', o: ['Dès qu’il y a un variateur', 'Si TH3 > 15 % et qu’un neutre existe', 'Toujours en triphasé'], a: 1, why: 'Il faut un neutre réellement chargé par les harmoniques de rang 3.' },
+    { q: 'Avec un fusible gG, I2 vaut :', o: ['1,13 In', '1,45 In', '1,6 In'], a: 2, why: 'Pour un fusible gG, I2 ≈ 1,6 In : la condition I2 ≤ 1,45 Iz peut alors imposer une section plus grosse.' },
+    { q: 'Section du PE pour une phase de 25 mm² :', o: ['25 mm²', '16 mm²', '12,5 mm²'], a: 1, why: 'Sph ≤ 16 : PE = Sph ; 16 < Sph ≤ 35 : PE = 16 ; > 35 : Sph / 2.' },
+    { q: 'Le conducteur PE compte-t-il comme conducteur chargé ?', o: ['Oui', 'Non'], a: 1, why: 'Jamais. En tri : 3 chargés (4 si neutre chargé), en mono : 2.' },
+    { q: 'Ce qui fait souvent grossir la section sur un chemin de câbles :', o: ['La couleur du câble', 'Le facteur de groupement', 'La longueur'], a: 1, why: 'Plusieurs circuits jointifs chauffent ensemble : 0,88 dès 2 câbles, 0,73 à 9.' }
+  ],
+  du: [
+    { q: 'Limite de chute de tension pour l’éclairage, réseau public BT :', o: ['3 %', '5 %', '8 %'], a: 0, why: 'Réseau public : 3 % éclairage, 5 % autres. Poste privé : 6 % et 8 %.' },
+    { q: 'Dans la formule monophasée, le facteur 2 vient :', o: ['Du cos φ', 'De l’aller-retour (phase + neutre)', 'De la norme'], a: 1, why: 'Le courant va par la phase et revient par le neutre : 2 × L.' },
+    { q: 'On peut négliger la réactance λ des câbles :', o: ['Sous 50 mm²', 'Au-dessus de 50 mm²', 'Jamais'], a: 0, why: 'Pour les petites sections, la résistance domine.' },
+    { q: 'La chute de tension se vérifie :', o: ['Sur le dernier câble seulement', 'En cumulé depuis le point de livraison', 'Au TGBT seulement'], a: 1, why: 'On additionne tous les tronçons jusqu’au récepteur.' },
+    { q: '30 m, 16 A, 2,5 mm², 230 V, cos φ = 1 : ΔU ≈', o: ['1,9 %', '3,8 %', '7,7 %'], a: 1, why: '2 × 16 × 30 × 0,023 / 2,5 = 8,8 V → 3,84 %. OK prise, pas OK éclairage.' }
+  ],
+  icc: [
+    { q: 'L’Icc maxi sert à choisir :', o: ['Le calibre In', 'Le pouvoir de coupure', 'La section du PE'], a: 1, why: 'PdC ≥ Icc maxi au point d’installation (sauf filiation).' },
+    { q: 'Pour l’Icc maxi, la résistivité du cuivre est prise :', o: ['À froid (18,51)', 'À chaud (23)', 'À 28'], a: 0, why: 'Câble froid = résistance plus faible = courant plus fort = cas maxi.' },
+    { q: 'On additionne :', o: ['Les Z de chaque élément', 'Les R entre eux et les X entre eux', 'Seulement les X'], a: 1, why: 'On somme R et X séparément, puis Z = √(R² + X²).' },
+    { q: 'Courbe C d’un disjoncteur domestique : Im entre', o: ['3 et 5 In', '5 et 10 In', '10 et 20 In'], a: 1, why: 'B : 3–5 In ; C : 5–10 In ; D : 10–20 In.' },
+    { q: 'Un départ qui alimente un transformateur BT/BT prend plutôt une courbe :', o: ['B', 'C', 'D'], a: 2, why: 'Fort courant d’appel à la mise sous tension : courbe D (comme TR1 dans « La Cale »).' },
+    { q: 'La filiation permet :', o: ['D’avoir un aval de PdC inférieur à l’Icc grâce à l’amont limiteur', 'De supprimer l’amont', 'D’augmenter Iz'], a: 0, why: 'Le disjoncteur amont aide à couper : combinaison garantie par le constructeur.' },
+    { q: 'Sélectivité : un défaut sur un départ doit faire déclencher…', o: ['Le disjoncteur général', 'Seulement le disjoncteur juste en amont', 'Tous les disjoncteurs'], a: 1, why: 'Les départs voisins restent alimentés : c’est l’exigence du CCTP « La Cale ».' },
+    { q: 'Ir d’un Micrologic 400 A réglé à 0,9 :', o: ['360 A', '400 A', '444 A'], a: 0, why: 'Ir = 0,9 × 400 = 360 A.' }
+  ],
+  coll: [
+    { q: 'La NF C 14-100 s’applique :', o: ['Après le disjoncteur du logement', 'Du réseau public jusqu’au point de livraison', 'Seulement aux bornes IRVE'], a: 1, why: 'Avant l’AGCP : NF C 14-100 (Enedis). Après : NF C 15-100.' },
+    { q: 'Coefficient de foisonnement pour 26 logements (sans chauffage électrique) :', o: ['0,63', '0,46', '0,40'], a: 1, why: '25 à 29 logements → 0,46.' },
+    { q: 'Puissance normalisée d’un T2 dans ton projet Chilly :', o: ['3 kVA', '6 kVA', '12 kVA'], a: 1, why: 'T2 = 6 kVA, T3/T4 = 9 kVA.' },
+    { q: 'PIRVE minimale pour 41 places en résidentiel :', o: ['15 kVA', '22 kVA', '30 kVA'], a: 2, why: '41 à 100 places : 30 kVA + 6 kVA par tranche de 10 au-delà de 50.' },
+    { q: 'PR (puissance de raccordement) =', o: ['PUC + PIRVE', 'PUC × PIRVE', 'PIRVE seule'], a: 0, why: 'Usages classiques + réservation IRVE.' },
+    { q: 'Le domaine A de l’IRVE correspond à :', o: ['L’installation dans le parking', 'La liaison au réseau public', 'La borne elle-même'], a: 1, why: 'A = raccordement réseau (Enedis, Elium) ; B = installation jusqu’aux places.' },
+    { q: 'Un ECP3D sert à :', o: ['Alimenter 3 départs depuis la limite de propriété', 'Compter 3 logements', 'Protéger un moteur'], a: 0, why: 'Coffret extérieur à 3 départs : ex. colonne + tarif jaune parking.' }
+  ],
+  elium: [
+    { q: 'Où saisis-tu le nombre de T2 et de T3 d’un étage ?', o: ['Paramètres colonne', 'Niveaux', 'Calcul'], a: 1, why: 'Écran Niveaux : nombre de clients domestiques par puissance (6 kVA, 9 kVA…), mono ou tri.' },
+    { q: 'Où choisis-tu le coffret ECP-3D ?', o: ['Dossier', 'Paramètres colonne → Raccordement au réseau', 'Dérivations individuelles'], a: 1, why: 'Onglet Raccordement au réseau : type de CCPC.' },
+    { q: 'Où renseignes-tu le mode de pose et le type de câble de la colonne ?', o: ['Paramètres colonne → Colonne → Conditions de pose', 'Niveaux', 'Schéma d’implantation'], a: 0, why: 'Bouton « Conditions de pose » dans l’onglet Colonne.' },
+    { q: 'Les longueurs de chaque DI viennent :', o: ['Du métré Enedis / plan', 'D’Elium automatiquement', 'Du CCTP électricité'], a: 0, why: 'Tu les saisis dans Dérivations individuelles à partir du métré.' },
+    { q: 'La PIRVE réglementaire est calculée dans :', o: ['Paramètres colonne → Raccordement IRVE (domaine A)', 'Dossier', 'Calcul'], a: 0, why: 'Tu saisis le type de parking et le nombre de places : Elium affiche la Pirve minimale.' },
+    { q: 'Quand le calcul passe, la barre d’état affiche :', o: ['« Étude terminée à valider par le GRD »', '« Conforme Consuel »', '« Note de calcul OK »'], a: 0, why: 'L’étude doit ensuite être validée par Enedis (le GRD).' },
+    { q: 'Elium s’arrête :', o: ['Au point de livraison (AGCP)', 'Au tableau du logement', 'Aux prises'], a: 0, why: 'C’est un outil NF C 14-100. La suite (logement, parking privé) se calcule en NF C 15-100.' },
+    { q: 'Dans Niveaux, ce que tu saisis pour un logement c’est :', o: ['Son bilan de puissance détaillé', 'Sa puissance souscrite normalisée', 'Son courant'], a: 1, why: 'Elium travaille avec les puissances normalisées (6, 9, 12 kVA…).' }
+  ],
+  caneco: [
+    { q: 'Le critère « DU » dans Canéco signifie que la section est imposée par :', o: ['L’échauffement', 'La chute de tension', 'Le court-circuit'], a: 1, why: 'IN = échauffement, DU = chute de tension, CC = contrainte thermique, CI = contacts indirects, MINI = section mini.' },
+    { q: 'Le critère « CI » correspond :', o: ['Aux contacts indirects (Lmax)', 'Au courant d’isolement', 'Au coefficient d’intensité'], a: 0, why: 'Protection des personnes contre les défauts d’isolement.' },
+    { q: 'Dans le partiel « La Cale », le calibre d’un appareil doit être :', o: ['= IB', '≥ 1,1 × IB', '≥ 2 × IB'], a: 1, why: 'Calibre supérieur de 10 % à l’intensité de service.' },
+    { q: 'Combien de points sur 40 pour la sélectivité dans la grille ?', o: ['1', '5', '15'], a: 1, why: '5 points : « La sélectivité est respectée conformément à la demande client ».' },
+    { q: 'Dans Canéco, le mode de pose saisi sert à :', o: ['Choisir la couleur', 'Déduire la méthode de référence (E, F…)', 'Rien'], a: 1, why: 'Canéco en déduit la méthode et le tableau d’Iz à utiliser.' }
+  ]
+};
+
+function initQcm() {
+  $$('[data-qcm]').forEach(el => {
+    const keys = el.dataset.qcm.split(',');
+    let items = keys.flatMap(k => QCM[k] || []);
+    if (el.dataset.n) items = items.sort(() => Math.random() - 0.5).slice(0, +el.dataset.n);
+    const id = el.dataset.qcm;
+    el.innerHTML = items.map((it, i) => `<div class="qq"><p>${i + 1}. ${it.q}</p>${it.o.map((o, j) => `<label><input type="radio" name="${id}-${i}" value="${j}"> ${o}</label>`).join('')}<div class="why">${it.why}</div></div>`).join('') + '<div class="score"></div>';
+    const qs = $$('.qq', el), score = $('.score', el), done = {};
+    const upd = () => {
+      const n = Object.keys(done).length, good = Object.values(done).filter(Boolean).length;
+      if (n === qs.length) { const best = store.get('qcm-' + id, 0); if (good / qs.length > best) store.set('qcm-' + id, good / qs.length); }
+      score.innerHTML = n < qs.length ? `Réponses : ${n} / ${qs.length}` : `<b>Score : ${good} / ${qs.length}</b> ${good === qs.length ? '— Parfait.' : '— Relis les explications puis recommence.'} <button type="button">Recommencer</button>`;
+      const b = $('button', score);
+      if (b) b.onclick = () => { for (const k in done) delete done[k]; qs.forEach(q => { q.classList.remove('ok', 'no'); $$('input', q).forEach(i => { i.checked = false; i.disabled = false; }); $$('label', q).forEach(l => l.classList.remove('good', 'bad')); }); upd(); };
+      el.dispatchEvent(new CustomEvent('qcmscore', { detail: { n, good, total: qs.length } }));
+    };
+    qs.forEach((q, i) => $$('input', q).forEach(inp => inp.addEventListener('change', () => {
+      const ok = +inp.value === items[i].a; done[i] = ok; q.classList.add(ok ? 'ok' : 'no');
+      $$('input', q).forEach(x => { x.disabled = true; const l = x.closest('label'); if (+x.value === items[i].a) l.classList.add('good'); else if (x === inp) l.classList.add('bad'); });
+      upd();
+    })));
+    upd();
+  });
+}
+
+/* ===== Exercices générés (valeurs aléatoires + correction détaillée) ===== */
+const GEN = {
+  tt() {
+    const rn = rnd(5, 30), ru = rnd(10, 100, 5), idn = pick([0.03, 0.3, 0.5]);
+    const id = 230 / (rn + ru), uc = ru * id, rumax = 50 / idn;
+    return {
+      title: 'Défaut d’isolement en TT',
+      stmt: `Réseau 230/400 V en TT. Prise de terre du neutre Rn = <b>${rn} Ω</b>, prise de terre des masses Ru = <b>${ru} Ω</b>. Défaut franc phase–masse. L’installation est protégée par un DDR <b>${idn * 1000} mA</b>.`,
+      fields: [{ k: 'id', l: 'Courant de défaut Id', u: 'A' }, { k: 'uc', l: 'Tension de contact Uc', u: 'V' }, { k: 'rumax', l: 'Ru maximale autorisée', u: 'Ω' }],
+      ans: { id, uc, rumax },
+      corr: `Id = V0 / (Rn + Ru) = 230 / (${rn} + ${ru}) = <b>${f(id)} A</b><br>Uc = Ru × Id = ${ru} × ${f(id)} = <b>${f(uc, 1)} V</b> ${uc > 50 ? '> 50 V : dangereux, le DDR doit couper.' : '≤ 50 V.'}<br>Ru max = UL / IΔn = 50 / ${idn} = <b>${f(rumax, 0)} Ω</b> → Ru = ${ru} Ω ${ru <= rumax ? 'convient' : 'ne convient pas'}.`
+    };
+  },
+  lmax() {
+    const In = pick([16, 20, 25, 32, 40, 50, 63]), courbe = pick(['B', 'C']), k = courbe === 'B' ? 5 : 10;
+    const S = pick([2.5, 4, 6, 10, 16]), L = rnd(20, 120, 5);
+    const im = k * In, lmax = 0.8 * 230 * S / (0.0225 * 2 * im);
+    return {
+      title: 'Longueur maximale protégée en TN',
+      stmt: `Schéma TN-S, 230/400 V. Disjoncteur <b>${In} A courbe ${courbe}</b>. Câble cuivre <b>${String(S).replace('.', ',')} mm²</b>, PE de même section (m = 1), longueur réelle <b>${L} m</b>. ρ = 0,0225 Ω·mm²/m.`,
+      fields: [{ k: 'im', l: 'Im retenu (cas défavorable)', u: 'A' }, { k: 'lmax', l: 'Lmax', u: 'm' }, { k: 'ok', l: 'Protégé ? (1 = oui, 0 = non)', u: '' }],
+      ans: { im, lmax, ok: L <= lmax ? 1 : 0 }, tol: { ok: 0 },
+      corr: `Courbe ${courbe} : Im max = ${k} × ${In} = <b>${im} A</b>.<br>Lmax = 0,8 × 230 × ${S} / (0,0225 × (1 + 1) × ${im}) = <b>${f(lmax, 1)} m</b>.<br>L = ${L} m ${L <= lmax ? '≤ Lmax : les personnes sont protégées (réponse 1).' : '> Lmax : non protégé (réponse 0). Solutions : courbe B, section plus forte ou DDR.'}`
+    };
+  },
+  moteur() {
+    const P = pick([4, 5.5, 7.5, 11, 15, 18.5, 22, 30, 37, 45, 55, 75]), eta = rnd(0.86, 0.95, 0.01), cos = rnd(0.78, 0.9, 0.01);
+    const pabs = P / eta, s = pabs / cos, ib = s * 1000 / (SQ3 * 400), q = s * Math.sin(Math.acos(cos));
+    return {
+      title: 'Bilan d’un moteur triphasé',
+      stmt: `Moteur triphasé 400 V : puissance plaque <b>${f(P, 1)} kW</b>, rendement η = <b>${f(eta)}</b>, cos φ = <b>${f(cos)}</b>, ku = 1.`,
+      fields: [{ k: 'pabs', l: 'Pabs', u: 'kW' }, { k: 's', l: 'S', u: 'kVA' }, { k: 'q', l: 'Q', u: 'kvar' }, { k: 'ib', l: 'IB', u: 'A' }, { k: 'in', l: 'Calibre In', u: 'A' }],
+      ans: { pabs, s, q, ib, in: nextCal(ib) }, tol: { in: 0 },
+      corr: `Pabs = ${f(P, 1)} / ${f(eta)} = <b>${f(pabs)} kW</b><br>S = Pabs / cos φ = <b>${f(s)} kVA</b><br>Q = S × sin φ = ${f(s)} × ${f(Math.sin(Math.acos(cos)), 3)} = <b>${f(q)} kvar</b><br>IB = S / (√3 × 400) = <b>${f(ib, 1)} A</b> → calibre normalisé juste au-dessus : <b>${nextCal(ib)} A</b>`
+    };
+  },
+  section() {
+    const ib = rnd(12, 230, 1), temp = pick([20, 25, 30, 35, 40]), n = pick([1, 2, 3, 4, 6]);
+    const In = nextCal(ib), k = KTEMP_PR[temp] * KGROUP_E[n], izr = In / k, [sec, izt] = secFor(izr);
+    return {
+      title: 'Choix de section (méthode E, Cu, PR, 3 chargés)',
+      stmt: `Départ triphasé, IB = <b>${ib} A</b>. Câble multiconducteur cuivre PR sur chemin de câbles perforé (méthode E). Température ambiante <b>${temp} °C</b>, <b>${n}</b> câble(s) jointif(s) sur la tablette. TH3 < 15 %. Disjoncteur.<div class="small">Températures PR : 20 °C 1,08 · 25 °C 1,04 · 30 °C 1 · 35 °C 0,96 · 40 °C 0,91. Groupement : 1 → 1 · 2 → 0,88 · 3 → 0,82 · 4 → 0,79 · 6 → 0,76. Iz tab. : ${IZ_E.map(([s, i]) => String(s).replace('.', ',') + ' → ' + i).join(' · ')}</div>`,
+      fields: [{ k: 'in', l: 'In', u: 'A' }, { k: 'k', l: 'K', u: '' }, { k: 'izr', l: 'I′z requis', u: 'A' }, { k: 'sec', l: 'Section', u: 'mm²' }],
+      ans: { in: In, k, izr, sec }, tol: { in: 0, sec: 0, k: 0.01 },
+      corr: `In = calibre juste au-dessus de ${ib} A = <b>${In} A</b><br>K = ${KTEMP_PR[temp]} × ${KGROUP_E[n]} = <b>${f(k, 3)}</b><br>I′z = ${In} / ${f(k, 3)} = <b>${f(izr, 1)} A</b><br>Plus petite section avec Iz tab ≥ ${f(izr, 1)} A : <b>${String(sec).replace('.', ',')} mm²</b> (${izt} A).<br>Vérif : Iz réel = ${izt} × ${f(k, 3)} = ${f(izt * k, 1)} A ≥ ${In} A ✔`
+    };
+  },
+  du() {
+    const tri = Math.random() < 0.6, ib = tri ? rnd(10, 120) : rnd(6, 32), L = rnd(15, 120, 5), S = pick(tri ? [2.5, 4, 6, 10, 16, 25, 35] : [1.5, 2.5, 4, 6, 10]), cos = tri ? rnd(0.8, 0.9, 0.01) : pick([1, 0.95, 0.9]), ecl = !tri && Math.random() < 0.5;
+    const du = (tri ? SQ3 : 2) * ib * L * 0.023 / S * cos, un = tri ? 400 : 230, pc = 100 * du / un, lim = ecl ? 3 : 5;
+    return {
+      title: 'Chute de tension (réseau public, λ négligée)',
+      stmt: `Circuit ${tri ? 'triphasé 400 V' : 'monophasé 230 V'}${ecl ? ' d’<b>éclairage</b>' : ''}, IB = <b>${ib} A</b>, longueur <b>${L} m</b>, cuivre <b>${String(S).replace('.', ',')} mm²</b>, cos φ = <b>${f(cos)}</b>. ρ = 0,023 Ω·mm²/m. Alimentation par le réseau public.`,
+      fields: [{ k: 'du', l: 'ΔU', u: 'V' }, { k: 'pc', l: 'ΔU', u: '%' }, { k: 'ok', l: 'Conforme ? (1 / 0)', u: '' }],
+      ans: { du, pc, ok: pc <= lim ? 1 : 0 }, tol: { ok: 0 },
+      corr: `ΔU = ${tri ? '√3' : '2'} × ${ib} × ${L} × 0,023 / ${S} × ${f(cos)} = <b>${f(du)} V</b><br>ΔU % = 100 × ${f(du)} / ${un} = <b>${f(pc)} %</b><br>Limite ${lim} % (${ecl ? 'éclairage' : 'autres usages'}) → ${pc <= lim ? '<b>conforme</b>' : '<b>non conforme</b> : augmenter la section'}.`
+    };
+  },
+  icc() {
+    const sn = pick([250, 400, 630, 800, 1000]), [rt, xt] = TRANSFO[sn], L = rnd(10, 60, 5), S = pick([16, 25, 35, 50, 70, 95]);
+    const r1 = 0.035 + rt, x1 = 0.351 + xt, icc1 = 420 / (SQ3 * Math.hypot(r1, x1));
+    const rc = 18.51 * L / S, xc = 0.08 * L, r2 = r1 + rc, x2 = x1 + 0.15 + xc, icc2 = 420 / (SQ3 * Math.hypot(r2, x2));
+    return {
+      title: 'Icc maxi (méthode des impédances)',
+      stmt: `Transformateur <b>${sn} kVA</b> (Rtr = ${f(rt, 1)} mΩ, Xtr = ${f(xt, 1)} mΩ), réseau amont 500 MVA (R = 0,035 mΩ, X = 0,351 mΩ), U20 = 420 V. On néglige la liaison transfo–TGBT. Un départ du TGBT (disjoncteur X = 0,15 mΩ) alimente un câble cuivre de <b>${L} m</b> en <b>${S} mm²</b> (ρ = 18,51 mΩ·mm²/m, X = 0,08 mΩ/m).`,
+      fields: [{ k: 'icc1', l: 'Icc au TGBT', u: 'kA' }, { k: 'rc', l: 'R du câble', u: 'mΩ' }, { k: 'icc2', l: 'Icc en bout de câble', u: 'kA' }],
+      ans: { icc1, rc, icc2 }, tol: { icc1: 0.04, icc2: 0.04 },
+      corr: `Au TGBT : R = 0,035 + ${f(rt, 1)} = ${f(r1, 2)} mΩ ; X = 0,351 + ${f(xt, 1)} = ${f(x1, 2)} mΩ → Z = ${f(Math.hypot(r1, x1), 2)} mΩ → Icc = 420 / (√3 × Z) = <b>${f(icc1, 1)} kA</b><br>Câble : R = 18,51 × ${L} / ${S} = <b>${f(rc, 2)} mΩ</b> ; X = 0,08 × ${L} = ${f(xc, 2)} mΩ (+ 0,15 du disjoncteur)<br>Total : R = ${f(r2, 2)} mΩ ; X = ${f(x2, 2)} mΩ → Icc = <b>${f(icc2, 1)} kA</b><br>→ Les disjoncteurs du TGBT doivent avoir un PdC ≥ ${f(Math.ceil(icc1), 0)} kA.`
+    };
+  },
+  coll() {
+    const t2 = rnd(4, 20), t3 = rnd(4, 25), n = t2 + t3, tot = t2 * 6 + t3 * 9, c = coefFois(n), places = rnd(8, 120);
+    return {
+      title: 'Colonne de logements + IRVE',
+      stmt: `Immeuble neuf sans chauffage électrique : <b>${t2} T2</b> (6 kVA) et <b>${t3} T3/T4</b> (9 kVA). Parking résidentiel de <b>${places} places</b>.<div class="small">Foisonnement : 2–4 → 1 · 5–9 → 0,78 · 10–14 → 0,63 · 15–19 → 0,53 · 20–24 → 0,49 · 25–29 → 0,46 · 30–34 → 0,44 · 35–39 → 0,42 · 40–49 → 0,41 · ≥ 50 → 0,40. PIRVE : &lt; 10 → 7,4 · 10–20 → 15 · 21–40 → 22 · 41–100 → 30 + 6 par tranche de 10 au-delà de 50 · 101–200 → 60 + 3,6 par tranche de 10 au-delà de 100.</div>`,
+      fields: [{ k: 'tot', l: 'Puissance sans foisonnement', u: 'kVA' }, { k: 'c', l: 'Coefficient', u: '' }, { k: 'pf', l: 'Puissance foisonnée', u: 'kVA' }, { k: 'pi', l: 'PIRVE', u: 'kVA' }],
+      ans: { tot, c, pf: tot * c, pi: pirve(places) }, tol: { tot: 0, c: 0 },
+      corr: `${t2} × 6 + ${t3} × 9 = <b>${tot} kVA</b><br>${n} logements → coefficient <b>${String(c).replace('.', ',')}</b><br>Puissance foisonnée = ${tot} × ${c} = <b>${f(tot * c, 1)} kVA</b><br>${places} places → PIRVE = <b>${f(pirve(places), 1)} kVA</b> → PR = ${f(tot * c + pirve(places), 1)} kVA (+ services généraux).`
+    };
+  }
+};
+GEN.all = () => GEN[pick(['tt', 'lmax', 'moteur', 'section', 'du', 'icc', 'coll'])]();
+
+function checkVal(v, a, tol) { if (!Number.isFinite(v)) return false; if (tol === 0) return Math.abs(v - a) < 1e-6; return Math.abs(v - a) <= Math.max(Math.abs(a) * tol, 0.011); }
+
+function mountGen(el, onResult) {
+  const kind = el.dataset.gen;
+  const render = () => {
+    const ex = GEN[kind](); el._ex = ex; el.classList.remove('show');
+    el.innerHTML = `<div class="head"><b>${ex.title}</b><span class="tag">Exercice généré</span></div><div class="stmt">${ex.stmt}</div><div class="fields">${ex.fields.map(fl => `<div><label>${fl.l}${fl.u ? ' (' + fl.u + ')' : ''}</label><input inputmode="decimal" data-f="${fl.k}" autocomplete="off"></div>`).join('')}</div><div class="act"><button class="go" data-a="check">Vérifier</button><button data-a="corr">Voir la correction</button><button data-a="new">Nouvel exercice</button></div><div class="res"></div><div class="corr"><b>Correction</b><br>${ex.corr}</div>`;
+    $('[data-a=check]', el).onclick = () => {
+      let good = 0;
+      ex.fields.forEach(fl => { const inp = $(`[data-f="${fl.k}"]`, el), ok = checkVal(num(inp.value), ex.ans[fl.k], (ex.tol && fl.k in ex.tol) ? ex.tol[fl.k] : 0.03); inp.classList.toggle('good', ok); inp.classList.toggle('bad', !ok); if (ok) good++; });
+      const all = good === ex.fields.length;
+      $('.res', el).innerHTML = all ? '<span class="ok">Tout juste.</span>' : `<span class="bad">${good} / ${ex.fields.length} juste(s).</span> Corrige les cases rouges ou regarde la correction.`;
+      if (all) { el.classList.add('show'); store.set('genok', store.get('genok', 0) + (el._counted ? 0 : 1)); el._counted = true; }
+      if (onResult) onResult(el, good, ex.fields.length);
+    };
+    $('[data-a=corr]', el).onclick = () => el.classList.toggle('show');
+    $('[data-a=new]', el).onclick = () => { el._counted = false; render(); };
+  };
+  render();
+}
+
+/* ===== Calculateurs ===== */
+const CALC = {
+  slt(root) {
+    const g = k => num($(`[data-k="${k}"]`, root).value);
+    const rn = g('rn'), ru = g('ru'), idn = g('idn') / 1000, In = g('in'), k = g('courbe'), S = g('s'), m = g('m'), L = g('l');
+    const id = 230 / (rn + ru), uc = ru * id;
+    const im = k * In, lmax = 0.8 * 230 * S / (0.0225 * (1 + m) * im), r = 0.0225 * L / S, idtn = 0.8 * 230 / (r * (1 + m));
+    $('.out', root).innerHTML = box('TT : Id', f(id), 'A') + box('TT : Uc', f(uc, 1), 'V') + box('TT : Ru max', f(50 / idn, 0), 'Ω') + box('TN : Im', f(im, 0), 'A') + box('TN : Id', f(idtn, 0), 'A') + box('TN : Lmax', f(lmax, 1), 'm');
+    $('.note', root).innerHTML = `TT : ${ru * idn <= 50 ? '<span class="ok">Ru × IΔn = ' + f(ru * idn, 1) + ' V ≤ 50 V → protégé par le DDR.</span>' : '<span class="bad">Ru × IΔn = ' + f(ru * idn, 1) + ' V > 50 V → terre trop mauvaise pour ce DDR.</span>'}<br>TN : ${L <= lmax ? '<span class="ok">L = ' + L + ' m ≤ Lmax → le magnétique coupe le défaut.</span>' : '<span class="bad">L = ' + L + ' m > Lmax → non protégé (courbe B, section ↑ ou DDR).</span>'}`;
+  },
+  section(root) {
+    const g = k => num($(`[data-k="${k}"]`, root).value);
+    const mode = $('[data-k="mode"]', root).value;
+    let ib;
+    if (mode === 'p') { const P = g('p'), eta = g('eta'), cos = g('cos'), U = g('u'); ib = U > 300 ? P * 1000 / (SQ3 * U * eta * cos) : P * 1000 / (U * eta * cos); }
+    else ib = g('ib');
+    const kt = num($('[data-k="t"]', root).value), kg = num($('[data-k="g"]', root).value), kn = num($('[data-k="n"]', root).value), prot = $('[data-k="prot"]', root).value;
+    const In = nextCal(ib), K = kt * kg * kn, izr = In / K; let [sec, izt] = secFor(izr);
+    let fuseNote = '';
+    if (prot === 'gg' && Number.isFinite(sec)) {
+      while (1.6 * In > 1.45 * izt * K) { const i = IZ_E.findIndex(([s]) => s === sec); if (i < 0 || i === IZ_E.length - 1) break; [sec, izt] = IZ_E[i + 1]; }
+      fuseNote = `<br>Fusible gG : I2 = 1,6 × ${In} = ${f(1.6 * In, 1)} A ≤ 1,45 × Iz = ${f(1.45 * izt * K, 1)} A ✔ (section ajustée si besoin)`;
+    }
+    $$('[data-show]', root).forEach(e => e.hidden = e.dataset.show !== mode);
+    $('.out', root).innerHTML = box('IB', f(ib, 1), 'A') + box('In', In, 'A') + box('K', f(K, 3)) + box('I′z requis', f(izr, 1), 'A') + box('Section', Number.isFinite(sec) ? String(sec).replace('.', ',') : '> 240', 'mm²') + box('Iz réel', f(izt * K, 1), 'A');
+    $('.steps', root).innerHTML = `1. IB = ${f(ib, 2)} A → In = ${In} A<br>2. K = ${kt} × ${kg} × ${kn} = ${f(K, 3)}<br>3. I′z = ${In} / ${f(K, 3)} = ${f(izr, 1)} A<br>4. Tableau E PR : ${Number.isFinite(sec) ? String(sec).replace('.', ',') + ' mm² (' + izt + ' A)' : 'hors tableau : câbles en parallèle'}<br>5. Vérif : ${f(ib, 1)} ≤ ${In} ≤ ${f(izt * K, 1)} A ${In <= izt * K ? '✔' : '✘'}${fuseNote}`;
+  },
+  du(root) {
+    const g = k => num($(`[data-k="${k}"]`, root).value);
+    const tri = $('[data-k="ph"]', root).value === 'tri', I = g('i'), L = g('l'), S = g('s'), cos = g('cos'), rho = num($('[data-k="mat"]', root).value), lam = S >= 50 ? 0.00008 : 0, lim = g('lim');
+    const sin = Math.sqrt(Math.max(0, 1 - cos * cos)), du = (tri ? SQ3 : 2) * I * L * (rho / S * cos + lam * sin), un = tri ? 400 : 230, pc = 100 * du / un;
+    $('.out', root).innerHTML = box('ΔU', f(du), 'V') + box('ΔU', f(pc), '%') + box('Tension au bout', f(un - du, 1), 'V');
+    $('.note', root).innerHTML = pc <= lim ? `<span class="ok">${f(pc)} % ≤ ${lim} % : conforme (si l’amont est à 0 %).</span>` : `<span class="bad">${f(pc)} % > ${lim} % : augmente la section.</span>`;
+  },
+  icc(root) {
+    const g = k => num($(`[data-k="${k}"]`, root).value);
+    const sn = $('[data-k="sn"]', root).value, [rt, xt] = TRANSFO[sn], pcc = g('pcc');
+    const za = 420 * 420 / (pcc * 1000), xa = 0.995 * za, ra = 0.1 * xa;
+    const rows = $$('tbody tr', root);
+    let R = ra + rt, X = xa + xt, html = `<tr><td>Amont + transfo ${sn} kVA</td><td class="r">${f(ra + rt, 2)}</td><td class="r">${f(xa + xt, 2)}</td><td class="r">${f(420 / (SQ3 * Math.hypot(R, X)), 2)}</td></tr>`;
+    rows.forEach((tr, i) => {
+      const L = num($('[data-c=l]', tr).value), S = num($('[data-c=s]', tr).value), n = num($('[data-c=n]', tr).value) || 1, rho = num($('[data-c=m]', tr).value);
+      if (!(L > 0 && S > 0)) { $('[data-c=out]', tr).textContent = '—'; return; }
+      R += rho * L / (S * n); X += 0.15 + 0.08 * L / n;
+      $('[data-c=out]', tr).textContent = f(420 / (SQ3 * Math.hypot(R, X)), 2) + ' kA';
+      html += `<tr><td>+ tronçon ${i + 1} (${L} m, ${n} × ${S} mm²)</td><td class="r">${f(R, 2)}</td><td class="r">${f(X, 2)}</td><td class="r">${f(420 / (SQ3 * Math.hypot(R, X)), 2)}</td></tr>`;
+    });
+    $('.steps', root).innerHTML = `<table><tr><th>Point</th><th class="r">R cumulé (mΩ)</th><th class="r">X cumulé (mΩ)</th><th class="r">Icc3 (kA)</th></tr>${html}</table>`;
+  },
+  coll(root) {
+    const rows = $$('tbody tr', root); let n = 0, tot = 0;
+    rows.forEach(tr => { const a = num($('[data-c=a]', tr).value) || 0, b = num($('[data-c=b]', tr).value) || 0; n += a + b; tot += a * 6 + b * 9; $('[data-c=t]', tr).textContent = f(a * 6 + b * 9, 0); });
+    const c = coefFois(n), places = num($('[data-k="places"]', root).value) || 0, sg = num($('[data-k="sg"]', root).value) || 0, pi = places ? pirve(places) : 0;
+    $('.out', root).innerHTML = box('Logements', n) + box('Sans foisonnement', f(tot, 0), 'kVA') + box('Coefficient', f(c)) + box('Foisonné', f(tot * c, 1), 'kVA') + box('PIRVE', f(pi, 1), 'kVA') + box('PR = PUC + PIRVE', f(tot * c + sg + pi, 1), 'kVA');
+  },
+  bilan(root) {
+    const rows = $$('tbody tr', root); let P = 0, Q = 0, ph = [0, 0, 0];
+    rows.forEach(tr => {
+      const g = c => num($(`[data-c=${c}]`, tr).value);
+      const pn = g('pn'), eta = g('eta') || 1, cos = g('cos') || 1, ku = g('ku') || 1, nb = g('nb') || 1, tri = $('[data-c=ph]', tr).value;
+      const p = nb * ku * pn / eta, q = p * Math.tan(Math.acos(Math.min(1, cos))), s = Math.hypot(p, q);
+      const i = tri === 'tri' ? s * 1000 / (SQ3 * 400) : s * 1000 / 230;
+      P += p || 0; Q += q || 0;
+      if (tri === 'tri') ph = ph.map(x => x + (i || 0)); else ph[+tri] += i || 0;
+      $('[data-c=p]', tr).textContent = f(p, 2); $('[data-c=q]', tr).textContent = f(q, 2); $('[data-c=s]', tr).textContent = f(s, 2); $('[data-c=i]', tr).textContent = f(i, 1);
+    });
+    const ks = num($('[data-k="ks"]', root).value), res = num($('[data-k="res"]', root).value);
+    const Pf = P * ks * res, Qf = Q * ks * res, S = Math.hypot(Pf, Qf), I = S * 1000 / (SQ3 * 400);
+    const src = S <= 36 ? 'BT puissance limitée (≤ 36 kVA)' : S <= 250 ? 'BT puissance surveillée (36–250 kVA)' : 'HTA + transfo ' + ([250, 400, 630, 800, 1000, 1250, 1600, 2000].find(t => t >= S) || '> 2000') + ' kVA';
+    const mx = Math.max(...ph), mn = Math.min(...ph), des = mx ? 100 * (mx - mn) / mx : 0;
+    $('.out', root).innerHTML = box('Σ P', f(P, 2), 'kW') + box('Σ Q', f(Q, 2), 'kvar') + box('P × ks × réserve', f(Pf, 2), 'kW') + box('S total', f(S, 2), 'kVA') + box('Courant tri', f(I, 1), 'A') + box('cos φ global', f(Pf / S, 3)) + box('I L1 / L2 / L3', ph.map(x => f(x, 1)).join(' / '), 'A') + box('Déséquilibre', f(des, 1), '%');
+    $('.note', root).innerHTML = `Source conseillée : <b>${src}</b>. ${des > 5 ? '<span class="bad">Déséquilibre > 5 % : déplace des récepteurs mono d’une phase à l’autre.</span>' : '<span class="ok">Phases équilibrées à 5 % près.</span>'}`;
+  }
+};
+function initCalc() {
+  $$('[data-calc]').forEach(root => {
+    const fn = CALC[root.dataset.calc]; if (!fn) return;
+    const run = () => { try { fn(root); } catch (e) { console.error(e); } };
+    root.addEventListener('input', run); root.addEventListener('change', run);
+    $$('[data-addrow]', root).forEach(b => b.onclick = () => { const tb = $('tbody', root), tr = tb.lastElementChild.cloneNode(true); $$('input', tr).forEach(i => i.value = ''); tb.appendChild(tr); run(); });
+    root.addEventListener('click', e => { const d = e.target.closest('[data-del]'); if (d && $$('tbody tr', root).length > 1) { d.closest('tr').remove(); run(); } });
+    run();
+  });
+}
+
+/* ===== Flashcards ===== */
+const FLASH = {
+  all: [
+    ['IB ≤ … ≤ …', 'IB ≤ In ≤ Iz<small>et I2 ≤ 1,45 Iz</small>'],
+    ['I′z requis = ?', 'I′z = In / K<small>K = Ktemp × Kgroupe × Kneutre</small>'],
+    ['Courant triphasé d’un moteur', 'IB = Pu / (√3 × U × η × cos φ)'],
+    ['ΔU triphasé', '√3 × IB × L × (ρ/S × cos φ + λ sin φ)'],
+    ['ΔU monophasé', '2 × IB × L × (ρ/S × cos φ + λ sin φ)'],
+    ['Limites ΔU réseau public', '3 % éclairage · 5 % autres<small>poste privé : 6 % · 8 %</small>'],
+    ['Lmax en TN', '0,8 × V0 × Sph / (ρ (1 + m) Im)'],
+    ['Condition TT', 'Ru × IΔn ≤ 50 V'],
+    ['Id en TT', 'V0 / (Rn + Ru)'],
+    ['Icc3', 'U20 / (√3 × √(R² + X²))<small>on additionne les R et les X</small>'],
+    ['ρ cuivre : Icc maxi / Icc mini', '18,51 / 23 mΩ·mm²/m'],
+    ['Courbes B / C / D', '3–5 In · 5–10 In · 10–20 In'],
+    ['PdC du disjoncteur', 'PdC ≥ Icc maxi au point d’installation<small>sauf filiation</small>'],
+    ['PE si Sph = 50 mm²', 'Sph / 2 = 25 mm²<small>≤ 16 : = Sph · 16–35 : 16</small>'],
+    ['Facteur neutre 0,86', 'Si TH3 > 15 % ET neutre réellement chargé'],
+    ['Foisonnement 20–24 logements', '0,49'],
+    ['PR en logement collectif', 'PUC + PIRVE'],
+    ['PIRVE 21 à 40 places', '22 kVA'],
+    ['NF C 14-100 vs NF C 15-100', '14-100 : jusqu’au point de livraison (Enedis, Elium)<small>15-100 : installation privée (Canéco)</small>'],
+    ['Codes Canéco', 'IN échauffement · DU chute · CC thermique · CI contacts indirects · MINI'],
+    ['Temps de coupure TN 230 V', '0,4 s (UL 50 V)']
+  ]
+};
+function initFlash() {
+  $$('[data-flash]').forEach(el => {
+    let cards = [...(FLASH[el.dataset.flash] || [])], i = 0, back = false;
+    el.innerHTML = `<div class="fc"></div><div class="act"><button data-a="p">◀</button> <button data-a="s">Mélanger</button> <button data-a="n">▶</button></div><div class="small"></div>`;
+    const fc = $('.fc', el), info = $('.small', el);
+    const draw = () => { fc.className = 'fc' + (back ? ' back' : ''); fc.innerHTML = back ? cards[i][1] : cards[i][0] + '<small>clique pour retourner</small>'; info.textContent = `Carte ${i + 1} / ${cards.length}`; };
+    fc.onclick = () => { back = !back; draw(); };
+    $('[data-a=n]', el).onclick = () => { i = (i + 1) % cards.length; back = false; draw(); };
+    $('[data-a=p]', el).onclick = () => { i = (i - 1 + cards.length) % cards.length; back = false; draw(); };
+    $('[data-a=s]', el).onclick = () => { cards.sort(() => Math.random() - 0.5); i = 0; back = false; draw(); };
+    draw();
+  });
+}
+
+/* ===== Progression ===== */
+function initProgress() {
+  $$('[data-done]').forEach(inp => { inp.checked = !!store.get('done-' + inp.dataset.done, false); inp.onchange = () => store.set('done-' + inp.dataset.done, inp.checked); });
+  $$('[data-check]').forEach(ul => {
+    const id = ul.dataset.check, st = store.get('chk-' + id, {});
+    $$('li', ul).forEach((li, i) => { const inp = $('input', li); inp.checked = !!st[i]; li.classList.toggle('done', inp.checked); inp.onchange = () => { st[i] = inp.checked; li.classList.toggle('done', inp.checked); store.set('chk-' + id, st); ul.dispatchEvent(new Event('chk')); }; });
+  });
+  $$('[data-st]').forEach(s => { if (store.get('done-' + s.dataset.st, false)) { s.textContent = 'Compris'; s.classList.add('ok'); } });
+  const bar = $('#prog');
+  if (bar) { const ids = $$('[data-st]').map(s => s.dataset.st), n = ids.filter(k => store.get('done-' + k, false)).length; $('i', bar).style.width = (100 * n / ids.length) + '%'; $('#progtxt').textContent = `${n} / ${ids.length} chapitres compris · ${store.get('genok', 0)} exercices générés réussis`; }
+}
+
+/* ===== SLT : schémas interactifs ===== */
+function initSeg() {
+  $$('[data-seg]').forEach(seg => {
+    const grp = seg.dataset.seg, btns = $$('button', seg);
+    const show = v => { btns.forEach(b => b.classList.toggle('on', b.dataset.v === v)); $$(`[data-pane="${grp}"]`).forEach(p => p.hidden = p.dataset.v !== v); };
+    btns.forEach(b => b.onclick = () => show(b.dataset.v)); show(btns[0].dataset.v);
+  });
+}
+
+/* ===== Simulateur Elium ===== */
+function initElium() {
+  $$('[data-elium]').forEach(win => {
+    const btns = $$('.el-bar button', win), panes = $$('[data-scr]', win), st = $('.el-status', win);
+    const seen = new Set(store.get('elium-seen', []));
+    const show = k => {
+      btns.forEach(b => b.classList.toggle('on', b.dataset.k === k)); panes.forEach(p => p.hidden = p.dataset.scr !== k);
+      seen.add(k); store.set('elium-seen', [...seen]); btns.forEach(b => b.classList.toggle('done', seen.has(b.dataset.k)));
+      st.textContent = seen.size >= btns.length ? 'Étude terminée à valider par le GRD' : `Étude en cours de construction (${seen.size} / ${btns.length} écrans vus)`;
+    };
+    btns.forEach(b => b.onclick = () => show(b.dataset.k)); show(btns[0].dataset.k);
+  });
+}
+
+/* ===== Interro blanche ===== */
+function initInterro() {
+  const root = $('#interro'); if (!root) return;
+  const start = $('#go', root), zone = $('#zone', root), tm = $('#tm', root), res = $('#tres', root);
+  let t = 0, h = null;
+  start.onclick = () => {
+    const nb = +$('#nbex', root).value, dur = +$('#dur', root).value * 60;
+    const kinds = ['tt', 'lmax', 'moteur', 'section', 'du', 'icc', 'coll'].sort(() => Math.random() - 0.5);
+    const list = Array.from({ length: nb }, (_, i) => kinds[i % kinds.length]);
+    zone.innerHTML = list.map(k => `<div class="gen" data-gen="${k}"></div>`).join('') + `<h3>QCM (10 questions au hasard)</h3><div data-qcm="slt,bilan,cables,du,icc,coll,elium,caneco" data-n="10"></div>`;
+    const scores = {};
+    $$('.gen', zone).forEach((g, i) => mountGen(g, (el, good, tot) => { scores[i] = [good, tot]; upd(); }));
+    let q = { good: 0, total: 10 };
+    initQcm();
+    $('[data-qcm]', zone).addEventListener('qcmscore', e => { q = e.detail; upd(); });
+    function upd() {
+      const eg = Object.values(scores).reduce((a, [g, n]) => a + g / n, 0), note = 20 * (eg + q.good / q.total) / (list.length + 1);
+      res.textContent = `Note provisoire : ${f(note, 1)} / 20`;
+    }
+    t = dur; clearInterval(h);
+    const tick = () => { const m = Math.floor(t / 60), s = t % 60; tm.textContent = `${m}:${String(s).padStart(2, '0')}`; if (t-- <= 0) { clearInterval(h); tm.textContent = 'Temps écoulé'; $$('.gen', zone).forEach(g => g.classList.add('show')); } };
+    tick(); h = setInterval(tick, 1000); upd();
+    root.querySelector('.timer').hidden = false; zone.scrollIntoView({ behavior: 'smooth' });
+  };
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initQcm(); initCalc(); initFlash(); initSeg(); initElium(); initInterro();
+  $$('[data-gen]').forEach(g => { if (!g.closest('#zone')) mountGen(g); });
+  initProgress();
+});
+</script></body></html>
