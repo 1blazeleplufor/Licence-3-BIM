@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
-<meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thermique du bâtiment · L3 BIM</title><style>
+<meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Confort thermique et déperditions · L3 BIM</title><style>
 :root{
   --bg:#f5f6f8;--card:#fff;--ink:#1c2230;--muted:#5c6577;--line:#dde1e8;
   --blue:#2f6fd6;--green:#1d9a52;--red:#d43f3f;--orange:#df8516;--violet:#7a4cc2;--teal:#138a8a;
@@ -160,10 +160,208 @@ main{overflow-wrap:break-word}
 }
 .grid3>*,.grid2>*,.cards>*{min-width:0}
 
-</style></head><body><main class="wrap" style="max-width:860px;margin:0 auto;padding:16px">
-<p><a href="../index.html">← Tous les cours</a></p><h1>Thermique du bâtiment</h1>
-<section class="card"><h2>1. Les 3 modes de transfert <span class="src n">tes notes</span></h2><ul><li><b>Conduction</b> : dans la matière (un mur, un métal).</li><li><b>Convection</b> : par un fluide en mouvement (air, eau).</li><li><b>Rayonnement</b> : par ondes, sans support (le soleil).</li></ul><p>Le confort thermique dépend de la température de l’air, des parois, de l’humidité et de la vitesse de l’air, plus de l’activité et des vêtements <span class="src a">complété</span>.</p></section>
-<section class="card"><h2>2. Résistance et coefficient U <span class="src n">tes notes</span></h2><div class="formula">R = e / λ &nbsp;·&nbsp; U = 1 / (R<sub>si</sub> + ΣR + R<sub>se</sub>) &nbsp;·&nbsp; φ = U × S × ΔT</div><p>e en m, λ en W/(m·K), R en m²·K/W, U en W/(m²·K). Plus U est petit, plus la paroi isole. Résistances superficielles d’un mur : R<sub>si</sub> = 0,13 et R<sub>se</sub> = 0,04 <span class="src a">complété</span>. Ajouter un isolant (polystyrène, λ ≈ 0,035) augmente fortement R <span class="src a">complété</span>.</p></section>
-<section class="card"><h2>3. Déperditions <span class="src n">tes notes</span></h2><div class="formula">P = ΔP<sub>parois</sub> + ΔL<sub>ponts thermiques</sub> + ΔR<sub>renouvellement d’air</sub></div><ul><li>Parois : Σ U × S × ΔT</li><li>Ponts thermiques linéiques : Ψ × L × ΔT</li><li>Renouvellement d’air : 0,34 × Q<sub>v</sub> × ΔT (Q<sub>v</sub> en m³/h)</li></ul></section>
-<section class="card"><h2>4. Exemple pas à pas <span class="src a">complété</span></h2><p>Mur : béton 20 cm (λ = 1,75) + polystyrène 10 cm (λ = 0,035) : R = 0,20/1,75 + 0,10/0,035 = 0,114 + 2,857 = 2,97. U = 1/(0,13 + 2,97 + 0,04) = <b>0,32 W/m²·K</b>. Pour 20 m² avec ΔT = 20 K : φ = 0,32 × 20 × 20 ≈ <b>128 W</b>.</p><div class="box orange"><b class="t">À vérifier</b>Je n’ai pas tes valeurs d’exercice : refais le calcul avec tes λ et épaisseurs.</div></section>
-<p class="small">Légende : <span class="src n">tes notes</span> <span class="src a">complété</span> <span class="src c">à corriger</span></p></main></body></html>
+</style></head><body>
+<nav><div class="in"><span class="brand">Thermique</span><a class="cur" href="index.html">Cours</a><a href="td-confort.html">TD confort</a><a href="formulaire.html">Formulaire</a><a href="../index.html">Tous les cours</a></div></nav>
+<main>
+<div class="kicker">L3 pro BIM · Thermique du bâtiment</div>
+<h1>Confort thermique et déperditions</h1>
+<p class="lead">Récap complet du cours : le confort de l'occupant, comment la chaleur sort d'un local (parois, ponts thermiques, air), la puissance de chauffage à installer et la consommation annuelle.</p>
+<div class="keys"><span><span class="src n">ton cours</span>repris des diapos</span><span><span class="src a">complété</span>explication ajoutée</span><span><span class="src c">à corriger</span>erreur repérée dans le diaporama</span></div>
+<div class="toc"><a href="#confort">1. Confort</a><a href="#confort2">1b. MET, CLO, rosée, PMV</a><a href="#modes">2. Modes de transfert</a><a href="#parois">3. Parois (U)</a><a href="#ponts">4. Ponts thermiques</a><a href="#air">5. Renouvellement d'air</a><a href="#puissance">6. Puissance</a><a href="#conso">7. Consommation</a><a href="#ratios">8. Ratios</a><a href="#calc">Calculateurs</a><a href="#qcm">QCM</a></div>
+
+<section id="confort" class="card">
+<h2><span class="n">1</span>Le confort thermique <span class="src n">ton cours</span></h2>
+<p>Le corps produit de la chaleur en permanence : c'est le <b>métabolisme M</b>, qui dépend de l'activité, du sexe et de l'âge. Pour rester à <b>37,2 °C</b>, il doit évacuer autant de chaleur qu'il en produit :</p>
+<ul><li>M = flux évacués → température stable (confort possible)</li><li>M &lt; flux évacués → le corps se refroidit (froid)</li><li>M &gt; flux évacués → le corps se réchauffe (chaud)</li></ul>
+<p>Le corps évacue la chaleur par <b>convection</b> et <b>rayonnement</b> (chaleur <i>sensible</i>) et par <b>évaporation</b> (chaleur <i>latente</i>, la transpiration).</p>
+<h3>Les 6 paramètres du confort</h3>
+<div class="grid3">
+<div class="mini"><span class="tag">occupant</span><h4>Activité</h4>production de chaleur</div>
+<div class="mini"><span class="tag">occupant</span><h4>Vêtements</h4>isolation</div>
+<div class="mini"><span class="tag">ambiance</span><h4>Température de l'air</h4>T<sub>a</sub></div>
+<div class="mini"><span class="tag">ambiance</span><h4>Température des parois</h4>température moyenne de rayonnement</div>
+<div class="mini"><span class="tag">ambiance</span><h4>Vitesse de l'air</h4>courants d'air</div>
+<div class="mini"><span class="tag">ambiance</span><h4>Humidité de l'air</h4>joue sur l'évaporation</div>
+</div>
+<h3>Exemple : travail de bureau (≈ 120 W) à 20 °C</h3>
+<table><tr><th>Rayonnement</th><th>Convection</th><th>Évaporation</th></tr><tr><td class="r">72 W</td><td class="r">25 W</td><td class="r">22 W</td></tr></table>
+<p class="small">Plus il fait chaud, plus la part de l'évaporation augmente (vers 35 °C, c'est presque le seul moyen d'évacuer la chaleur).</p>
+<h3>Température résultante sèche</h3>
+<div class="formula">TRS = <span class="frac"><span>T<sub>a</sub> + T<sub>p</sub></span><span>2</span></span><small>T<sub>a</sub> : température de l'air · T<sub>p</sub> : température des parois (°C)</small></div>
+<p>Le diagramme des zones de confort (activité sédentaire) croise T<sub>a</sub> et T<sub>p</sub> : la zone « confortable » est autour de <b>T<sub>a</sub> ≈ 19–23 °C</b> avec des parois à <b>≈ 17–25 °C</b>.</p>
+<div class="box blue"><b class="t">À retenir <span class="src a">complété</span></b>Un mur froid se « ressent » même si l'air est à 20 °C : avec T<sub>a</sub> = 20 °C et T<sub>p</sub> = 14 °C, TRS = 17 °C. C'est pour ça qu'isoler améliore le confort et pas seulement la facture.</div>
+</section>
+
+<section id="confort2" class="card">
+<h2><span class="n">1b</span>Conditions de confort : pour aller plus loin <span class="src n">cours K.E. Tigre</span></h2>
+<p>Confort = la personne ne veut avoir <b>ni plus chaud ni plus froid</b>. En conditions de confort, l'air est entre <b>17–18 °C et 25–26 °C</b>, on ne transpire presque pas. L'inconfort fait baisser la performance et augmente le risque d'accident.</p>
+<div class="grid2">
+<div class="mini"><span class="tag">activité</span><h4>MET</h4>Flux de chaleur du corps (réf. homme 70 kg, 1,8 m²). <b>1 MET = 58 W/m²</b> (assis) · couché 0,8 MET · sport 4 à 8 MET. Femme −20 %, enfant −20 à −40 %.</div>
+<div class="mini"><span class="tag">vêtements</span><h4>CLO</h4>On additionne l'indice de chaque vêtement. Été ≈ 0,5 clo · printemps ≈ 1 clo · hiver ≈ 1,5 clo.</div>
+<div class="mini"><span class="tag">air</span><h4>Humidité relative</h4>Trop haute : freine la transpiration. Trop basse : évaporation rapide → sensation de froid.<div class="f">φ = P<sub>v</sub>(θ) / P<sub>vs</sub>(θ) × 100 %</div></div>
+<div class="mini"><span class="tag">air</span><h4>Vitesse de l'air</h4>Confort : <b>0,15 &lt; V<sub>A</sub> &lt; 0,25 m/s</b>. À prendre en compte pour placer les unités intérieures et grilles de soufflage de clim.</div>
+</div>
+<h3>Température opérative (= résultante sèche)</h3>
+<div class="formula">θ<sub>rs</sub> = <span class="frac"><span>θ<sub>A</sub>·h<sub>c</sub> + θ<sub>rm</sub>·h<sub>r</sub></span><span>h<sub>c</sub> + h<sub>r</sub></span></span> ≈ <span class="frac"><span>θ<sub>A</sub> + θ<sub>rm</sub></span><span>2</span></span><small>h<sub>c</sub> convection, h<sub>r</sub> rayonnement · la version simplifiée suffit en pratique</small></div>
+<div class="formula">θ<sub>rm</sub> = <span class="frac"><span>Σ θ<sub>i</sub>·S<sub>i</sub></span><span>Σ S<sub>i</sub></span></span><small>température radiante moyenne = moyenne des parois pondérée par leurs surfaces</small></div>
+<h3>Condensation sur les parois froides</h3>
+<p>Si on refroidit de l'air humide, la vapeur se condense dès qu'elle atteint la saturation : c'est la <b>température de rosée θ<sub>r</sub></b> (lue sur le diagramme de l'air humide ou la table de pression de vapeur saturante).</p>
+<div class="box red"><b class="t">Règle</b>Si θ<sub>paroi</sub> ≤ θ<sub>rosée</sub> → humidité sur la paroi. Pour la vérifier : <span class="f">θ<sub>si</sub> = θ<sub>i</sub> − φ × R<sub>si</sub></span> (φ en W/m²).</div>
+<table><tr><th>Air</th><th>20 °C / 50 %</th><th>22 °C / 50 %</th><th>19 °C / 60 %</th><th>23 °C / 60 %</th></tr><tr><td>θ<sub>rosée</sub></td><td>9,3 °C</td><td>≈ 11,5 °C</td><td>11 °C</td><td>15 °C</td></tr></table>
+<h3>PMV et PPD (norme ISO 7730)</h3>
+<p><b>PMV</b> (vote moyen prévisible) : note de −3 (très froid) à +3 (très chaud), 0 = ni chaud ni froid. Calculé avec le métabolisme, la vêture et 4 paramètres d'ambiance. <b>PPD</b> : % de personnes insatisfaites (votes ±2, ±3).</p>
+<div class="box green"><b class="t">À retenir</b>Même à PMV = 0, il reste <b>5 %</b> d'insatisfaits. Confort recommandé : <b>PPD &lt; 10 %</b>, soit <b>−0,5 &lt; PMV &lt; +0,5</b>.</div>
+<p><a href="td-confort.html"><b>→ Applications et TD corrigés (exercices 1 à 8)</b></a></p>
+</section>
+
+<section id="modes" class="card">
+<h2><span class="n">2</span>Les 3 modes de transfert de chaleur <span class="src n">ton cours</span></h2>
+<div class="grid3">
+<div class="mini"><span class="tag">fluide en mouvement</span><h4>Convection</h4>L'air chaud monte, l'air froid (plus lourd) descend. Le local chauffé cède sa chaleur à la paroi par l'air.</div>
+<div class="mini"><span class="tag">ondes électromagnétiques</span><h4>Rayonnement</h4>Tout corps émet des rayons qui sont absorbés et transformés en chaleur par d'autres corps (radiateur → paroi).</div>
+<div class="mini"><span class="tag">dans la matière</span><h4>Conduction</h4>Transfert à travers un solide sans déplacement de matière. Dépend de la résistance thermique de la paroi.</div>
+</div>
+<p><b>Bilan sur une paroi :</b> côté intérieur, la chaleur arrive sur la paroi par convection + rayonnement (R<sub>si</sub>), traverse le mur par conduction (R = e/λ), puis repart dehors par convection + rayonnement (R<sub>se</sub>).</p>
+</section>
+
+<section id="parois" class="card">
+<h2><span class="n">3</span>Déperditions par les parois <span class="src n">ton cours</span></h2>
+<div class="formula">D<sub>P</sub> = U × A × ΔT<small>D<sub>P</sub> en W · U en W/m².°C · A surface en m² · ΔT = T<sub>int</sub> − T<sub>ext</sub> en °C</small></div>
+<h3>Calcul du coefficient U</h3>
+<div class="formula"><span class="frac"><span>1</span><span>U</span></span> = R<sub>si</sub> + Σ <span class="frac"><span>e</span><span>λ</span></span> + R<sub>se</sub><small>e : épaisseur de la couche (m) · λ : conductivité thermique (W/m.°C) · R en m².°C/W</small></div>
+<p>Donc <span class="f">U = 1 / R<sub>totale</sub></span> : plus la résistance est grande, plus U est petit, mieux la paroi isole. Pour un matériau hétérogène (parpaing, brique creuse…) on prend directement le R donné dans les tableaux.</p>
+<h3>Résistances superficielles (règles Th-U)</h3>
+<table><tr><th>Paroi donnant sur l'extérieur</th><th class="r">R<sub>si</sub></th><th class="r">R<sub>se</sub></th><th class="r">R<sub>si</sub> + R<sub>se</sub></th></tr>
+<tr><td>Verticale (mur), flux horizontal</td><td class="r">0,13</td><td class="r">0,04</td><td class="r">0,17</td></tr>
+<tr><td>Horizontale, flux ascendant (plafond, toiture)</td><td class="r">0,10</td><td class="r">0,04</td><td class="r">0,14</td></tr>
+<tr><td>Horizontale, flux descendant (plancher bas)</td><td class="r">0,17</td><td class="r">0,04</td><td class="r">0,21</td></tr></table>
+<p class="small">Si la paroi donne sur un local non chauffé (comble, vide sanitaire), on prend R<sub>si</sub> des deux côtés.</p>
+<h3>Conductivités λ (W/m.°C)</h3>
+<div class="grid2"><table><tr><th>Matériau</th><th class="r">λ</th></tr>
+<tr><td>Enduit plâtre intérieur</td><td class="r">0,35</td></tr><tr><td>Plaque de plâtre</td><td class="r">0,25</td></tr><tr><td>Mortier d'enduit</td><td class="r">1,15</td></tr><tr><td>Bois feuillu très lourd</td><td class="r">0,23</td></tr><tr><td>Balsa</td><td class="r">0,057</td></tr></table>
+<table><tr><th>Matériau</th><th class="r">λ</th></tr>
+<tr><td>Laine de roche</td><td class="r">0,041</td></tr><tr><td>Laine de verre</td><td class="r">0,043</td></tr><tr><td>Polystyrène</td><td class="r">0,042</td></tr><tr><td>Sable et gravier</td><td class="r">2</td></tr></table></div>
+<h3>R des parpaings (m².°C/W)</h3>
+<table><tr><th>Parpaing</th><th>5</th><th>7,5</th><th>10</th><th>12,5</th><th>15</th><th>17,5</th><th>20</th><th>22,5 cm</th></tr>
+<tr><td>1 rangée d'alvéoles</td><td>0,07</td><td>0,10</td><td>0,12</td><td>0,13</td><td>0,14</td><td></td><td></td><td></td></tr>
+<tr><td>2 rangées d'alvéoles</td><td></td><td></td><td></td><td></td><td>0,18</td><td>0,21</td><td>0,23</td><td>0,24</td></tr></table>
+<h3>U des menuiseries (W/m².°C)</h3>
+<table><tr><th>Élément</th><th class="r">U</th></tr>
+<tr><td>Fenêtre PVC double vitrage, lame d'air 6 / 8 / 10 / 12 mm</td><td class="r">2,5 / 2,2 / 2 / 1,9</td></tr>
+<tr><td>Porte bois opaque pleine</td><td class="r">3,5</td></tr><tr><td>Porte bois avec double vitrage</td><td class="r">3,3</td></tr>
+<tr><td>Porte métal opaque pleine</td><td class="r">5,8</td></tr><tr><td>Porte métal avec double vitrage</td><td class="r">5,2</td></tr></table>
+
+<div class="ex"><h3>Exercice 1 : mur non isolé, 2 m², T<sub>int</sub> = 20 °C, T<sub>ext</sub> = −10 °C</h3>
+<p>Composition : R<sub>si</sub> 0,13 · R<sub>se</sub> 0,04 · mortier 1 cm (λ 1,15) · parpaing R = 0,14 · plâtre 1 cm (λ 0,35)</p>
+<div class="sol"><span class="t">Correction</span>1/U = 0,13 + 0,04 + 0,01/1,15 + 0,14 + 0,01/0,35 = 0,347 → <b>U = 2,88 W/m².°C</b><br>D<sub>P</sub> = 2,88 × 2 × [20 − (−10)] = <b>172,8 W</b></div></div>
+<div class="ex"><h3>Exercice 2 : le même mur + 15 cm de laine de verre (λ 0,043)</h3>
+<div class="sol"><span class="t">Correction</span>1/U = 0,347 + 0,15/0,043 = 0,347 + 3,488 = 3,835 → <b>U = 0,261 W/m².°C</b><br>D<sub>P</sub> = 0,261 × 2 × 30 = <b>15,66 W</b> → le mur isolé laisse passer <b>11 fois moins</b> de chaleur.</div></div>
+</section>
+
+<section id="ponts" class="card">
+<h2><span class="n">4</span>Déperditions linéiques (ponts thermiques) <span class="src n">ton cours</span></h2>
+<p>Un <b>pont thermique</b> est une zone de l'enveloppe où la résistance thermique est affaiblie, souvent à la jonction de deux parois (ex. dalle qui traverse l'isolant en façade). On le compte au <b>mètre linéaire</b> de jonction.</p>
+<div class="formula">D<sub>L</sub> = Ψ × L × ΔT<small>Ψ (psi) : coefficient linéique en W/m.°C · L : longueur de la liaison en m</small></div>
+<div class="ex"><h3>Exercice : liaison mur / plancher intermédiaire</h3>
+<p>Plancher béton plein (e<sub>p</sub> = 15 cm), mur maçonnerie (e<sub>m</sub> = 20 cm) → Ψ = 0,67 W/m.°C ; L = 4 m ; 20 °C / −10 °C</p>
+<div class="sol"><span class="t">Correction</span>D<sub>L</sub> = 0,67 × 4 × 30 = <b>80,4 W</b></div></div>
+<div class="box violet"><b class="t">Ne pas confondre <span class="src a">complété</span></b><b>U</b> (W/m².°C) × une <b>surface</b> pour les parois · <b>Ψ</b> (W/m.°C) × une <b>longueur</b> pour les ponts thermiques.</div>
+</section>
+
+<section id="air" class="card">
+<h2><span class="n">5</span>Déperditions par renouvellement d'air <span class="src n">ton cours</span></h2>
+<div class="formula">D<sub>R</sub> = 0,34 × q<sub>v</sub> × ΔT<small>0,34 Wh/m³.°C : chaleur pour réchauffer 1 m³ d'air de 1 °C · q<sub>v</sub> : débit en m³/h</small></div>
+<div class="ex"><h3>Exercice : pavillon, VMC 105 m³/h, 20 °C / −10 °C</h3>
+<div class="sol"><span class="t">Simple flux</span>D<sub>R</sub> = 0,34 × 105 × 30 = <b>1 071 W</b></div>
+<div class="sol"><span class="t">Double flux (air neuf préchauffé à 5 °C par l'échangeur)</span>ΔT devient 20 − 5 = 15 °C → D<sub>R</sub> = 0,34 × 105 × 15 = <b>535,5 W</b>, soit <b>2 fois moins</b>.</div></div>
+<div class="box orange"><b class="t">Piège <span class="src a">complété</span></b>Avec une double flux, le ΔT se calcule avec la température de l'air <b>après l'échangeur</b>, pas avec T<sub>ext</sub>.</div>
+</section>
+
+<section id="puissance" class="card">
+<h2><span class="n">6</span>Puissance de chauffage <span class="src n">ton cours</span></h2>
+<p>Le chauffage doit au moins compenser toutes les pertes du local :</p>
+<div class="formula">P = D<sub>P</sub> + D<sub>L</sub> + D<sub>R</sub><small>en W, calculé à la température extérieure de base (la plus froide retenue)</small></div>
+<p><b>Bilan global :</b> on compte les pertes vers l'extérieur, vers les locaux non chauffés (garage, combles = LNC), vers le sol, les ponts thermiques et l'air renouvelé.</p>
+</section>
+
+<section id="conso" class="card">
+<h2><span class="n">7</span>Consommation de chauffage <span class="src n">ton cours</span></h2>
+<h3>Degrés jours unifiés (DJU)</h3>
+<p>Chaque jour de la saison de chauffe (1<sup>er</sup> octobre → 20 mai), on calcule l'écart entre 18 °C et la température extérieure moyenne du jour (seulement s'il est positif), puis on additionne :</p>
+<div class="formula">DJU = Σ (18 − θ<sub>ext,j</sub>)<small>en °C·jour · plus le climat est froid, plus les DJU sont élevés</small></div>
+<table><tr><th>Ville</th><th class="r">DJU</th><th class="r">T<sub>base</sub> hiver</th><th>Ville</th><th class="r">DJU</th><th class="r">T<sub>base</sub> hiver</th></tr>
+<tr><td><b>Paris</b></td><td class="r"><b>2 358</b></td><td class="r">−7</td><td>Lyon</td><td class="r">2 516</td><td class="r">−8</td></tr>
+<tr><td>Lille</td><td class="r">2 726</td><td class="r">−9</td><td>Marseille</td><td class="r">1 752</td><td class="r">−5</td></tr>
+<tr><td>Strasbourg</td><td class="r">2 861</td><td class="r">−14</td><td>Nice</td><td class="r">1 556</td><td class="r">−2</td></tr>
+<tr><td>Nantes</td><td class="r">2 223</td><td class="r">−5</td><td>Toulouse</td><td class="r">2 138</td><td class="r">−6</td></tr>
+<tr><td>Orléans</td><td class="r">2 580</td><td class="r">−7</td><td>Rennes</td><td class="r">2 329</td><td class="r">−5</td></tr></table>
+<h3>Coefficient de déperditions G et consommation annuelle</h3>
+<div class="formula">G = <span class="frac"><span>D<sub>P</sub> + D<sub>L</sub> + D<sub>R</sub></span><span>T<sub>int</sub> − T<sub>ext</sub></span></span><small>G en W/°C : la perte du bâtiment pour 1 °C d'écart</small></div>
+<div class="formula">C = <span class="frac"><span>G × DJU × 24</span><span>η<sub>chaud</sub></span></span><small>C en Wh/an · 24 = heures par jour · η : rendement de la chaudière</small></div>
+<h3>Prix des énergies (2019, € TTC / kWh PCI)</h3>
+<table><tr><th>Gaz naturel</th><th>Fioul</th><th>Propane</th><th>Électricité</th><th>Réseau urbain</th><th>Bois bûches</th><th>Pellets</th><th>Charbon</th></tr>
+<tr><td>0,0720</td><td>0,0882</td><td>0,1261</td><td>0,1487</td><td>0,0787</td><td>0,0520</td><td>0,0600</td><td>0,0852</td></tr></table>
+<div class="ex"><h3>Exercice : pavillon 100 m² à Paris, G = 280 W/°C, chaudière gaz η = 0,85</h3>
+<div class="sol"><span class="t">Consommation</span>C = 280 × 2 358 × 24 / 0,85 = 18 642 071 Wh ≈ <b>18 642 kWh/an</b></div>
+<div class="box red"><b class="t">Coût : erreur dans le diaporama <span class="src c">à corriger</span></b>La diapo calcule 18 642 × 0,052 = 970 €/an, mais 0,052 € est le prix du <b>bois bûches</b>. Pour une chaudière <b>gaz</b> : 18 642 × 0,072 ≈ <b>1 342 €/an</b>. Vérifie avec ton prof lequel il attend.</div></div>
+</section>
+
+<section id="ratios" class="card">
+<h2><span class="n">8</span>Ratios de consommation <span class="src n">ton cours</span></h2>
+<div class="grid2"><div><h3>Toutes consommations (kWh<sub>EP</sub>/m².an)</h3><table>
+<tr><td>Résidentiel social</td><td class="r">140</td></tr><tr><td>Maisons individuelles</td><td class="r">193</td></tr><tr><td>Immeubles collectifs</td><td class="r">134</td></tr><tr><td>Bureaux</td><td class="r">225</td></tr><tr><td>Hôtels</td><td class="r">250</td></tr><tr><td>Commerces</td><td class="r">450 à 750</td></tr><tr><td>Établissements scolaires</td><td class="r">160</td></tr><tr><td>Hôpitaux</td><td class="r">340</td></tr><tr><td>Industrie</td><td class="r">650 MWh<sub>EP</sub>/employé.an</td></tr></table></div>
+<div><h3>Chauffage seul, résidentiel (kWh<sub>EP</sub>/m².an)</h3><table>
+<tr><td>Avant 1975</td><td class="r">375</td></tr><tr><td>1975 – 2000</td><td class="r">200</td></tr><tr><td>2000 – 2012</td><td class="r">100</td></tr><tr><td>Après 2012</td><td class="r">50</td></tr></table>
+<p class="small">Parc résidentiel : 29,5 millions de logements (≈ 2 milliards de m²), renouvelé d'environ 0,1 % par an. Tertiaire : 800 millions de m².</p></div></div>
+</section>
+
+<section id="calc">
+<h2><span class="n">⚙</span>Calculateurs <span class="src a">complété</span></h2>
+<div class="calc"><h4>Coefficient U d'une paroi</h4>
+<div class="in"><div><label>Type de paroi</label><select id="rs"><option value="0.17">Mur (0,13 + 0,04)</option><option value="0.14">Plafond / toiture (0,10 + 0,04)</option><option value="0.21">Plancher bas (0,17 + 0,04)</option></select></div><div><label>Surface A (m²)</label><input id="ua" type="number" value="2" step="any"></div><div><label>T int (°C)</label><input id="uti" type="number" value="20" step="any"></div><div><label>T ext (°C)</label><input id="ute" type="number" value="-10" step="any"></div></div>
+<table id="lay"><tr><th>Couche</th><th>e (m)</th><th>λ (W/m.°C)</th><th>ou R direct</th><th></th></tr></table>
+<button id="add">+ couche</button>
+<div class="out" style="margin-top:10px"><div><span>R total</span><b id="ur">–</b></div><div><span>U (W/m².°C)</span><b id="uu">–</b></div><div><span>D<sub>P</sub> (W)</span><b id="ud">–</b></div></div></div>
+
+<div class="calc"><h4>Puissance et consommation d'un local</h4>
+<div class="in"><div><label>Σ U×A (W/°C)</label><input id="sua" type="number" value="150" step="any"></div><div><label>Σ Ψ×L (W/°C)</label><input id="spl" type="number" value="30" step="any"></div><div><label>Débit q<sub>v</sub> (m³/h)</label><input id="qv" type="number" value="105" step="any"></div><div><label>Air préchauffé à (°C, vide = simple flux)</label><input id="tpre" type="number" step="any"></div><div><label>T int (°C)</label><input id="cti" type="number" value="20" step="any"></div><div><label>T ext base (°C)</label><input id="cte" type="number" value="-7" step="any"></div><div><label>DJU</label><input id="dju" type="number" value="2358" step="any"></div><div><label>Rendement η</label><input id="eta" type="number" value="0.85" step="any"></div><div><label>Prix (€/kWh)</label><input id="prix" type="number" value="0.072" step="any"></div></div>
+<div class="out"><div><span>D<sub>P</sub> (W)</span><b id="odp">–</b></div><div><span>D<sub>L</sub> (W)</span><b id="odl">–</b></div><div><span>D<sub>R</sub> (W)</span><b id="odr">–</b></div><div><span>P chauffage (W)</span><b id="op">–</b></div><div><span>G (W/°C)</span><b id="og">–</b></div><div><span>C (kWh/an)</span><b id="oc">–</b></div><div><span>Coût (€/an)</span><b id="oe">–</b></div></div>
+<p class="note">Avec une double flux, D<sub>R</sub> utilise ΔT = T<sub>int</sub> − T<sub>préchauffé</sub>.</p></div>
+</section>
+
+<section id="qcm" class="card">
+<h2><span class="n">?</span>QCM d'entraînement</h2>
+<div id="quiz"></div><div class="score" id="sc"></div>
+</section>
+<div class="pn"><a href="../index.html">← Tous les cours</a><a href="td-confort.html">TD corrigés →</a></div>
+<footer>Thermique du bâtiment · récap des cours « Confort thermique et déperditions » et « Conditions de confort thermique » (K.E. Tigre)</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),fr=(x,d=2)=>isFinite(x)?x.toLocaleString('fr-FR',{maximumFractionDigits:d}):'–',num=id=>parseFloat(String($(id).value).replace(',','.'));
+const lay=$('lay');
+function row(n,e,l,r){const t=document.createElement('tr');t.innerHTML=`<td><input value="${n}"></td><td><input type="number" step="any" value="${e}"></td><td><input type="number" step="any" value="${l}"></td><td><input type="number" step="any" value="${r}"></td><td><button>✕</button></td>`;t.querySelector('button').onclick=()=>{t.remove();cu()};t.querySelectorAll('input').forEach(i=>i.oninput=cu);lay.appendChild(t)}
+[['Mortier',0.01,1.15,''],['Parpaing',' ','',0.14],['Laine de verre',0.15,0.043,''],['Plâtre',0.01,0.35,'']].forEach(a=>row(...a));
+$('add').onclick=()=>{row('Couche','','','');cu()};
+function cu(){let R=parseFloat($('rs').value);lay.querySelectorAll('tr').forEach((t,i)=>{if(!i)return;const v=[...t.querySelectorAll('input')].map(x=>parseFloat(String(x.value).replace(',','.')));if(isFinite(v[3]))R+=v[3];else if(isFinite(v[1])&&isFinite(v[2])&&v[2]>0)R+=v[1]/v[2]});const U=1/R;$('ur').textContent=fr(R,3);$('uu').textContent=fr(U,3);$('ud').textContent=fr(U*num('ua')*(num('uti')-num('ute')),1)}
+['rs','ua','uti','ute'].forEach(i=>$(i).oninput=cu);cu();
+function cc(){const ti=num('cti'),te=num('cte'),dt=ti-te,tp=num('tpre');const dp=num('sua')*dt,dl=num('spl')*dt,dr=0.34*num('qv')*(isFinite(tp)?ti-tp:dt),P=dp+dl+dr,G=P/dt,C=G*num('dju')*24/num('eta')/1000;$('odp').textContent=fr(dp,0);$('odl').textContent=fr(dl,0);$('odr').textContent=fr(dr,0);$('op').textContent=fr(P,0);$('og').textContent=fr(G,1);$('oc').textContent=fr(C,0);$('oe').textContent=fr(C*num('prix'),0)}
+['sua','spl','qv','tpre','cti','cte','dju','eta','prix'].forEach(i=>$(i).oninput=cc);cc();
+const Q=[
+['Confort recommandé selon l’ISO 7730 :',['PPD &lt; 10 %, −0,5 &lt; PMV &lt; +0,5','PPD = 0 %','PMV entre −3 et +3'],0,'On ne peut jamais avoir 0 % d’insatisfaits (minimum 5 %).'],
+['Une paroi à 9 °C dans un air dont la rosée est à 11 °C :',['reste sèche','se couvre de condensation','dépend du U'],1,'θ paroi ≤ θ rosée → condensation.'],
+['1 MET (personne assise) vaut :',['58 W/m²','120 W/m²','1 W/kg'],0,'1 MET = 58 W/m².'],
+['Le corps évacue de la chaleur par évaporation : c’est de la chaleur…',['sensible','latente','rayonnée'],1,'Évaporation = chaleur latente. Convection et rayonnement = chaleur sensible.'],
+['Air à 21 °C, parois à 15 °C. La TRS vaut :',['18 °C','21 °C','36 °C'],0,'TRS = (21 + 15) / 2 = 18 °C.'],
+['Le transfert de chaleur dans un solide sans déplacement de matière s’appelle :',['convection','conduction','rayonnement'],1,'C’est la conduction.'],
+['Plus U est petit…',['plus la paroi isole','plus la paroi perd de chaleur','plus R est petit'],0,'U = 1/R : petit U = grande résistance = bonne isolation.'],
+['R<sub>si</sub> + R<sub>se</sub> pour un mur vertical donnant sur l’extérieur :',['0,14','0,17','0,21'],1,'0,13 + 0,04 = 0,17 m².°C/W.'],
+['15 cm de laine de verre (λ = 0,043) ont une résistance de :',['0,0065 m².°C/W','3,49 m².°C/W','6,45 m².°C/W'],1,'R = e/λ = 0,15 / 0,043 ≈ 3,49.'],
+['Unité de Ψ (pont thermique) :',['W/m².°C','W/m.°C','W/°C'],1,'Ψ se multiplie par une longueur : W/m.°C.'],
+['VMC 100 m³/h, 20 °C int, −10 °C ext, simple flux. D<sub>R</sub> = ?',['1 020 W','680 W','3 000 W'],0,'0,34 × 100 × 30 = 1 020 W.'],
+['Les DJU sont calculés sur une base de :',['20 °C','18 °C','16 °C'],1,'Degrés jours unifiés = base 18 °C, du 1<sup>er</sup> octobre au 20 mai.'],
+['Dans C = G × DJU × 24 / η, le « 24 » représente :',['les heures par jour','le nombre de jours de chauffe','un coefficient de sécurité'],0,'Les DJU sont en °C·jour, on multiplie par 24 pour passer en heures → Wh.']];
+const qz=$('quiz');let ok=0,done=0;
+Q.forEach((q,k)=>{const d=document.createElement('div');d.className='qq';d.innerHTML=`<p>${k+1}. ${q[0]}</p>`+q[1].map((o,i)=>`<label><input type="radio" name="q${k}" value="${i}"> ${o}</label>`).join('')+`<div class="why">${q[3]}</div>`;d.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{if(d.dataset.a)return;d.dataset.a=1;const g=+inp.value===q[2];d.classList.add(g?'ok':'no');d.querySelectorAll('label')[q[2]].classList.add('good');if(!g)inp.parentNode.classList.add('bad');done++;if(g)ok++;$('sc').innerHTML=`Score : ${ok} / ${done} <button onclick="location.reload()">Recommencer</button>`});qz.appendChild(d)});
+</script>
+
+</body></html>
