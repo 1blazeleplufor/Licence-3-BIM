@@ -145,6 +145,88 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
  .timer{top:46px}
 }
 @media print{nav,.gen .act,.timer{display:none!important}}
+/* ===== Simulateur Elium ===== */
+.es-top,.bs-top{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:10px 0}
+.es-top .es-f,.bs-top .es-f{min-width:260px}
+.es-f label{display:block;font-size:12.5px;color:var(--muted)}
+.es-f input,.es-f select{width:100%;font:inherit;font-size:14.5px;padding:6px 8px;border:1px solid #b9bfca;border-radius:4px;background:#fff;color:var(--ink)}
+.es-f input:disabled{background:#eee;color:#777}
+.es-enonce{background:#fffbea;border:1px solid #f0dc8a;border-radius:10px;padding:10px 14px;margin:8px 0 12px;font-size:14.5px}
+.es-win{border:1px solid #8b93a5;border-radius:8px;overflow:hidden;background:#dcdee2;box-shadow:0 8px 24px rgba(20,30,60,.12)}
+.es-title{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:linear-gradient(#fdfdfd,#e9eaec);font-size:12px;padding:5px 10px;color:#333;border-bottom:1px solid #bbb}
+.es-bar{display:flex;flex-wrap:wrap;gap:3px;padding:7px;background:#3a3a3a}
+.es-bar button{background:#b32020;color:#fff;border:0;border-radius:3px;font-size:12px;padding:7px 9px;line-height:1.15;position:relative}
+.es-bar button:disabled{background:#6a6a6a;color:#bbb;opacity:1}
+.es-bar button.on{background:#ff3b3b;box-shadow:0 0 0 2px #fff inset}
+.es-bar button.done::after{content:"✔";position:absolute;top:-6px;right:-4px;background:#1d9a52;color:#fff;border-radius:99px;font-size:10px;width:15px;height:15px;display:grid;place-items:center}
+.es-body{background:#fff;margin:8px;border-radius:4px;padding:12px 14px;min-height:220px;font-size:14.5px}
+.es-h{display:flex;justify-content:space-between;align-items:center}
+.es-h h4{margin:0;color:#c21f1f;font-size:17px}
+.es-q{border-radius:99px;width:26px;height:26px;padding:0;background:#c21f1f;color:#fff;border:0;font-weight:700}
+.es-help{background:#f4effb;border-left:3px solid var(--violet);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0;font-size:14px}
+.es-screen{margin-top:10px}
+.es-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px 16px;margin:8px 0}
+.es-r{display:block;font-size:14.5px;padding:3px 0;color:var(--ink)!important}
+.es-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:2px solid #c21f1f;margin-bottom:8px}
+.es-tabs button{border:1px solid #ccc;border-bottom:0;border-radius:6px 6px 0 0;background:#eee;font-size:13px;padding:6px 11px;margin-right:2px}
+.es-tabs button.on{background:#c21f1f;color:#fff;border-color:#c21f1f}
+.es-tabbody{min-height:110px}
+.es-types{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}
+.es-types button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px;border:2px solid #ddd;border-radius:8px;background:#fff}
+.es-types button.on{border-color:#c21f1f;background:#fff1f1}
+.es-types span{font-size:13px;font-weight:650}
+.es-modal{border:1px solid #bbb;border-radius:8px;background:#f7f8fa;padding:10px 12px;margin-top:10px}
+.es-t{font-size:13.5px}.es-t th,.es-t td{padding:5px 7px}.es-t input{width:70px;padding:3px 5px;font-size:14px;border:1px solid #c5cad3;border-radius:4px}
+.es-plus{margin-top:6px}
+.es-sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:10px 0}
+.es-sum div{background:#f3f4f7;border-radius:6px;padding:6px 10px}.es-sum span{display:block;font-size:11.5px;color:var(--muted)}.es-sum b{font-size:16px}
+td.es-good{background:#e3f5ea}td.es-warn{background:#fff3dd}td.es-bad,.es-bad{background:#fbe0e0;color:#b02a2a;font-weight:700}
+.es-lv{border:1px solid #e2e5ea;border-radius:8px;padding:8px 10px;margin:8px 0}
+.es-dis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;margin-top:6px}
+.es-di{display:flex;align-items:center;gap:6px;font-size:13px;background:#fafbfc;border-radius:6px;padding:4px 6px}
+.es-di span{flex:1}.es-di input{width:56px;padding:3px 5px;border:1px solid #c5cad3;border-radius:4px;font-size:13.5px}
+.es-di i{font-style:normal;font-size:12px;min-width:52px;text-align:right;border-radius:4px;padding:1px 3px}
+i.es-good{background:#e3f5ea;color:#14753d}
+.es-chk{background:#1d9a52;color:#fff;border-radius:99px;padding:0 6px}.es-x{background:#d43f3f;color:#fff;border-radius:99px;padding:0 6px}
+.es-msg{margin-top:10px}
+.es-err{background:#fdeeee;border:1px solid #f1b9b9;border-radius:8px;padding:8px 12px}
+.es-err ul{margin:4px 0}.es-hint{display:block;color:var(--violet);font-size:13.5px}
+.es-okm{background:#eef8f2;border:1px solid #bfe6cf;border-radius:8px;padding:8px 12px}
+.es-act{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.es-valid{background:#c21f1f!important;color:#fff!important;border-color:#c21f1f!important;font-weight:700}
+.es-status{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#111;color:#fff;font-size:12px;padding:5px 10px}
+.es-small{font-size:12.5px;color:var(--muted)}
+.es-warnt{color:#a65f00}
+.es-svg{width:100%;max-width:680px;display:block;margin:auto}
+/* ===== Tableur bilan ===== */
+.bs-mode{margin:0}
+.bs-sheet{border:1px solid #b7c4b9;border-radius:6px;overflow:hidden;background:#fff;margin:10px 0}
+.bs-fx{display:flex;align-items:stretch;border-bottom:1px solid #cfd6d0;background:#f6f8f6;font-size:13.5px}
+.bs-fx span{padding:6px 10px;font-style:italic;font-weight:700;color:#217346;border-right:1px solid #cfd6d0}
+.bs-fxv{padding:6px 10px;font-family:Consolas,ui-monospace,monospace;min-height:30px}
+.bs-t{font-size:13px;margin:0;border-collapse:collapse}
+.bs-t th{background:#e9efe9;color:#2b3a2e;font-size:12px;position:sticky;top:0}
+.bs-t td,.bs-t th{padding:3px 5px;border:1px solid #dde3de;white-space:nowrap}
+.bs-e{width:62px;font:inherit;font-size:13px;border:0;background:transparent;padding:3px 2px;color:var(--ink)}
+.bs-e:focus,.bs-in:focus{outline:2px solid #217346;background:#fff}
+.bs-name{width:170px}.bs-gname{width:220px;font-weight:700}.bs-ks{width:52px;background:#fffbe6;border:1px solid #eadb9b;border-radius:3px;text-align:right}
+select.bs-e{width:auto}
+.bs-c{cursor:pointer;background:#fafcfa;font-variant-numeric:tabular-nums}
+.bs-in{width:78px;font:inherit;font-size:13px;text-align:right;border:1px solid #e0c96a;background:#fffbe6;border-radius:3px;padding:3px 4px}
+select.bs-in{width:auto;text-align:left}
+.bs-in.good{background:#dcf3e5;border-color:#1d9a52}.bs-in.bad{background:#fbe0e0;border-color:#d43f3f}
+.bs-g td{background:#217346;color:#fff}.bs-g .bs-gname{color:#fff}.bs-g .bs-gname:focus{color:var(--ink)}
+.bs-add,.bs-addg{font-size:12px;padding:2px 8px;margin-left:8px}
+.bs-g .bs-add{background:#fff;border-color:#fff}
+.bs-addg{margin:6px}
+.bs-tot td{background:#f1f5f1;font-weight:650}
+.bs-x{border:0;background:none;color:#b02a2a;padding:2px 6px}
+.bs-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:12px 0}
+.bs-small td{font-size:14px;white-space:normal}.bs-strong td{font-weight:700;background:#f6f8f6}
+.bs-ph{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fff}
+.bs-bar{display:flex;align-items:center;gap:8px;margin:6px 0}.bs-bar span{width:24px;font-weight:700}
+.bs-bar i{display:block;height:16px;background:#2f6fd6;border-radius:4px;min-width:2px}.bs-bar em{font-style:normal;font-size:13px}
+.bs-score{margin-top:8px;font-size:15px}
 </style></head><body><nav><div class="in"><a class="brand" href="index.html">Dimensionnement CFO</a><a href="01-slt.html">1 · SLT</a><a href="02-bilan.html">2 · Bilan</a><a href="03-cables.html">3 · Câbles</a><a href="04-chute-tension.html">4 · ΔU</a><a href="05-icc-disjoncteurs.html">5 · Icc & disj.</a><a href="06-collectif-irve.html">6 · Collectif & IRVE</a><a href="07-elium.html" class="cur">7 · Elium</a><a href="08-caneco.html">8 · Canéco</a><a href="09-interro-blanche.html">Interro blanche</a><a href="formulaire.html">Formulaire</a><a href="../../index.html" style="margin-left:auto">⌂ Tous les cours</a></div></nav><main>
 <div class="kicker">Chapitre 7 · Logiciel</div><h1>S’entraîner sur Elium 4.1</h1>
 <div class="essentiel"><b class="t">L’essentiel</b><ul>
@@ -153,9 +235,10 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
 <li>On saisit des <b>puissances normalisées</b> (6, 9 kVA…), pas le bilan détaillé.</li>
 <li>Elium s’arrête au point de livraison : après, c’est la NF C 15-100 (Canéco).</li></ul></div>
 <p class="small">Tu as déjà Elium installé : ouvre-le à côté de cette page. (Mise à jour éventuelle : <a href="http://solutions-reseaux.groupe-cahors.com/elium-logiciel" target="_blank" rel="noopener">espace de téléchargement Cahors</a>.)</p>
-<h2><span class="n">1</span>Simulateur d’écrans</h2>
-<p>Clique sur chaque bouton comme dans le logiciel : tu vois ce qu’on y règle et ce qu’il faut saisir pour Chilly. Les boutons visités passent au vert.</p>
-<div class="el-win" data-elium><div class="el-title">ELIUM 4.1 · Étude n° Etude0001 · Affaire : Chilly bât. A</div><div class="el-bar"><button data-k="dossier">Dossier</button><button data-k="type">Type de colonne</button><button data-k="param">Paramètres colonne</button><button data-k="niveaux">Niveaux</button><button data-k="calcul">Calcul</button><button data-k="di">Dérivations individuelles</button><button data-k="irve">Parking IRVE</button><button data-k="schema">Schéma d’implantation</button><button data-k="dossiercomplet">Dossier complet</button></div><div class="el-body"><div data-scr="dossier"><h4>Dossier</h4><p>Type d’étude « <b>Courant fort uniquement</b> », société, n° d’étude, affaire, adresse, « Étude réalisée par ». Puis <b>Valider</b>.</p><p class="small">Case « Étude uniquement IRVE » : pour un immeuble existant où on ajoute seulement la recharge.</p><p><b>Chilly :</b> affaire « Chilly-Mazarin bât. A », réalisée par BOULAY Noë.</p></div><div data-scr="type"><h4>Type de colonne</h4><p>Onglet <b>Neuf</b> ou <b>Existant</b>, puis : colonne simple · petit collectif · local technique · colonne double · colonne multiple. Le « ? » rouge explique chaque cas.</p><p><b>Chilly :</b> Neuf → <b>colonne simple</b>.</p></div><div data-scr="param"><h4>Paramètres colonne : 5 onglets</h4><ul><li><b>Raccordement au réseau</b> : terre alu / cuivre, seuil de tolérance colonne 200 A (0 % / 2,5 % = 205 A / 5 % = 210 A), poste intégré ou non, type de CCPC (ex. <b>COFFRET ECP-3D</b>), téléreport.</li><li><b>Colonne</b> : en câble ou en barres, chauffage électrique oui/non, niveau du 1er distributeur, bouton <b>Conditions de pose</b> (parcours « intérieurs apparents h > 2 m », câble U-1000R2V / U1000AR2V, mode de pose : Elium affiche le facteur de correction et les Iz).</li><li><b>SG hors colonne</b>.</li><li><b>Type de distributeur</b> : CCPI mixte ou <b>CCPI CPF</b>.</li><li><b>Raccordement IRVE</b> : domaine A (type de parking, nombre de places → Pirve), domaine B (équiper en 14-100, en 15-100 ou réserver), départ sur colonne / ECP-3D / 2e ECP-2D.</li></ul><p><b>Chilly :</b> ECP-3D · cuivre · colonne en câble · sans chauffage électrique · 1er distributeur niveau 0 · chemin de câbles h > 2 m · U-1000R2V · CCPI CPF · SG hors colonne · parking résidentiel 41 places.</p></div><div data-scr="niveaux"><h4>Niveaux</h4><p><b>+</b> pour ajouter un niveau, <b>crayon</b> pour le modifier. Pour chaque niveau : clients domestiques par puissance (3, 6, 9, 12, 15, 18, 24, 36 kVA ; mono ou tri), clients non domestiques, producteurs. Au niveau 0 : longueur de la liaison coffret extérieur → premier distributeur.</p><p><b>Chilly :</b> RDC 1 × 9 kVA · R+1 à R+4 : 2 × 6 + 3 × 9 · R+5 : 3 × 6 + 2 × 9. Contrôle : <b>Total clients 26</b> (+ commerce / SG si demandé) et <b>total puissance limitée 201 kVA</b> pour les logements.</p></div><div data-scr="calcul"><h4>Calcul</h4><p>Tableau par niveau : clients, puissance, intensité par phase, section, chute de tension et ΔU cumulée ; choix cuivre / alu ; section de la liaison ECP → 1er distributeur ; <b>dimensions de la gaine</b>. En rouge en bas : ΣΔU en V et en %.</p><p>Case jaune ou rouge = critère dépassé → augmente la section ou change l’âme.</p></div><div data-scr="di"><h4>Dérivations individuelles</h4><p>Clique chaque niveau et saisis la longueur de DI de chaque logement (métré Enedis, fichier Excel du dossier). Boutons « Bascule DI en cuivre / en aluminium ». <b>Coche verte</b> = niveau conforme.</p></div><div data-scr="irve"><h4>Parking IRVE</h4><ul><li><b>Données générales</b>.</li><li><b>Configuration parking</b> : nombre de travées, longueurs, points de charge 7,4 kVA mono / tri, type de câble.</li><li><b>Calcul</b> : sections et ΔU du tronçon commun et de chaque travée, vérif en extrémité.</li><li><b>Équipement places</b> : n° de place, longueur DI, puissance.</li></ul></div><div data-scr="schema"><h4>Schéma d’implantation</h4><p>Vue de la colonne, des distributeurs et des liaisons : vérifie que ça ressemble à ton plan (niveaux, position du coffret, parking).</p></div><div data-scr="dossiercomplet"><h4>Dossier complet</h4><p>Aperçu avant impression et export : c’est le <b>dossier de branchement</b> que tu rends ou que tu envoies au GRD (avec fichier GECO). La barre d’état passe à « Étude terminée à valider par le GRD ».</p></div></div><div class="el-status"></div></div>
+<h2><span class="n">1</span>Simulateur Elium</h2>
+<p>Comme dans le logiciel : boutons rouges de gauche à droite, chaque écran se <b>valide</b> et débloque le suivant. Tu saisis vraiment les valeurs ; si tu te trompes par rapport à l’énoncé, Elium refuse et te donne un indice. Les calculs (foisonnement, intensités, chutes de tension par tronçon, DI, Pirve) se font en direct, et le dossier complet te donne une note.</p>
+<div id="esim"></div>
+<p class="small">Simulateur pédagogique : il reproduit la logique d’Elium 4.1 (NF C 14-100), pas ses abaques exacts. Les sections proposées et le budget de chute de tension (1 % colonne, 2 % avec la DI) sont simplifiés pour l’entraînement.</p>
 <h2><span class="n">2</span>Missions guidées (à faire dans le vrai logiciel)</h2>
 <p>Ouvre Elium à côté et coche au fur et à mesure. Tes cases restent cochées sur cet appareil.</p>
 <div class="mission"><span class="lvl">Facile</span><h3>Mission 1 · Prise en main (15 min)</h3><p>Une petite étude fictive pour apprendre la barre de boutons.</p><ul class="chk" data-check="m1"><li><input type="checkbox"><span>Crée une étude « Courant fort uniquement », affaire « TEST », et valide.</span></li><li><input type="checkbox"><span>Type de colonne : Neuf → colonne simple.</span></li><li><input type="checkbox"><span>Paramètres colonne : ECP-2D, cuivre, colonne en câble, sans chauffage, CCPI CPF.<span class=hint>Ouvre « Conditions de pose » et regarde comment le facteur de correction change avec le mode de pose.</span></span></li><li><input type="checkbox"><span>Niveaux : 3 niveaux, 4 clients 6 kVA mono par niveau, liaison 20 m.<span class=hint>Contrôle : 12 clients, 72 kVA.</span></span></li><li><input type="checkbox"><span>Calcul : note la ΣΔU (%). Passe la liaison en alu et regarde ce qui change.</span></li><li><input type="checkbox"><span>Dérivations individuelles : 8 m pour chaque logement → coches vertes.</span></li><li><input type="checkbox"><span>Enregistre l’étude puis ouvre l’aperçu du dossier complet.</span></li></ul></div><div class="mission"><span class="lvl">Interro</span><h3>Mission 2 · Chilly-Mazarin bâtiment A (le sujet)</h3><p>Les données du CCTP. Fais d’abord le chapitre 6 pour connaître les valeurs attendues.</p><ul class="chk" data-check="m2"><li><input type="checkbox"><span>Dossier + Type de colonne : Neuf, colonne simple.</span></li><li><input type="checkbox"><span>Raccordement au réseau : ECP-3D, cuivre.<span class=hint>ECP3D car il alimente la colonne ET le tarif jaune du parking.</span></span></li><li><input type="checkbox"><span>Colonne : en câble, sans chauffage électrique, 1er distributeur au niveau 0, chemin de câbles h > 2 m, U-1000R2V multiconducteur cuivre.</span></li><li><input type="checkbox"><span>Distributeur : CCPI CPF · SG en sous-sol hors colonne.</span></li><li><input type="checkbox"><span>IRVE : parking résidentiel, 41 places, pré-équipé.<span class=hint>Valeur attendue : Pirve minimale = 30 kVA.</span></span></li><li><input type="checkbox"><span>Niveaux : RDC 1 × 9 · R+1 à R+4 : 2 × 6 + 3 × 9 · R+5 : 3 × 6 + 2 × 9 (mono).<span class=hint>Contrôle : 26 logements, 201 kVA de puissance limitée.</span></span></li><li><input type="checkbox"><span>Calcul : vérifie que ΣΔU respecte la limite affichée et note la section de colonne retenue.</span></li><li><input type="checkbox"><span>Dérivations individuelles : saisis les longueurs du métré Enedis (fichier Excel).</span></li><li><input type="checkbox"><span>Parking IRVE : 2 niveaux de sous-sol → crée les travées et équipe les places demandées.</span></li><li><input type="checkbox"><span>Exporte le dossier complet et compare avec le calcul à la main (chapitre 6).</span></li></ul></div><div class="mission"><span class="lvl">Moyen</span><h3>Mission 3 · Châtenay-Malabry bâtiment A (variante alu)</h3><p>15 logements sociaux en R+3, colonne simple, câble et dérivations en <b>aluminium</b>.</p><ul class="chk" data-check="m3"><li><input type="checkbox"><span>Crée l’étude, colonne simple, câble alu.</span></li><li><input type="checkbox"><span>Saisis les niveaux d’après le plan du bâtiment A.</span></li><li><input type="checkbox"><span>Bascule toutes les DI en aluminium.</span></li><li><input type="checkbox"><span>Compare la ΣΔU avec une version cuivre (enregistre sous un autre nom).<span class=hint>L’alu a une résistivité plus forte (0,036 contre 0,023) : à section égale, ΔU plus grande.</span></span></li></ul></div><div class="mission"><span class="lvl">Bonus</span><h3>Mission 4 · Jouer avec l’IRVE</h3><p>Comprendre comment la PIRVE évolue.</p><ul class="chk" data-check="m4"><li><input type="checkbox"><span>Mets 8, 15, 30, 41, 65 et 120 places et note la Pirve affichée.<span class=hint>Attendu : 7,4 · 15 · 22 · 30 · 39 · 67,2 kVA.</span></span></li><li><input type="checkbox"><span>Teste les 3 configurations de départ IRVE (colonne, ECP-3D, 2e ECP-2D) et explique la différence.</span></li><li><input type="checkbox"><span>Passe le parking en « usage public » : la Pirve augmente.<span class=hint>Usage public : 10–20 places → 22 kVA, 21–40 → 33 kVA…</span></span></li></ul></div>
@@ -597,4 +680,312 @@ document.addEventListener('DOMContentLoaded', () => {
   $$('[data-gen]').forEach(g => { if (!g.closest('#zone')) mountGen(g); });
   initProgress();
 });
+
+/* ===================== Simulateur Elium (entraînement) ===================== */
+(function () {
+  const root = document.getElementById('esim'); if (!root) return;
+  const SCR = [['dossier', 'Dossier'], ['type', 'Type de colonne'], ['param', 'Paramètres colonne'], ['niveaux', 'Niveaux'], ['calcul', 'Calcul'], ['di', 'Dérivations individuelles'], ['irve', 'Parking IRVE'], ['schema', 'Schéma d’implantation'], ['complet', 'Dossier complet']];
+  const POW = [3, 6, 9, 12];
+  const RHO = { alu: 0.036, cu: 0.0225 };
+  const SEC_COL = { alu: [95, 150, 240], cu: [50, 95, 150] };
+  const SEC_DI = { cu: [10, 16, 25, 35], alu: [16, 25, 35] };
+  const LIM_COL = 1, LIM_TOT = 2;
+  const PARAM_TABS = [['racc', 'Raccordement au réseau'], ['col', 'Colonne'], ['sg', 'SG hors colonne'], ['distri', 'Type de distributeur'], ['irve', 'Raccordement IRVE']];
+  const lvlName = i => i === 0 ? 'RDC' : 'R+' + i;
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* ---------- Scénarios ---------- */
+  const CHILLY = {
+    id: 'chilly', name: 'Chilly-Mazarin, bâtiment A (ton sujet)',
+    exp: { etat: 'neuf', type: 'simple', ccpc: 'ECP-3D', ame: 'cu', colMode: 'cable', chauffage: 'non', distri: 'CCPI CPF', sg: 'hors', parking: 'res', places: 41, l0: 15, levels: [[0, 0, 1, 0], [0, 2, 3, 0], [0, 2, 3, 0], [0, 2, 3, 0], [0, 2, 3, 0], [0, 3, 2, 0]] },
+    stmt: `<b>Immeuble neuf, colonne simple</b>, 26 logements du RDC au R+5, <b>sans chauffage électrique</b> (puissances normalisées : <b>T2 = 6 kVA</b>, <b>T3/T4 = 9 kVA</b>, monophasé).<br>
+RDC : 1 T3 · R+1 à R+4 : 2 T2 + 3 T3 par étage · R+5 : 3 T2 + 2 T3.<br>
+Coffret en limite de propriété qui alimente la colonne <b>et</b> le tarif jaune du parking. Colonne <b>en câble cuivre</b>, distributeurs <b>CCPI CPF</b>, services généraux en sous-sol <b>hors colonne</b>.<br>
+Parking <b>résidentiel de 41 places</b> à pré-équiper. Liaison coffret → 1er distributeur (niveau 0) : <b>15 m</b> (valeur d’entraînement). Hauteur d’étage 3 m.`
+  };
+  function genRandom() {
+    for (let k = 0; k < 200; k++) {
+      const nl = 3 + Math.floor(Math.random() * 5), levels = [];
+      for (let i = 0; i < nl; i++) { const a = Math.floor(Math.random() * 4), b = Math.floor(Math.random() * 4); levels.push([0, a, (a + b) ? b : 1, i > 0 && Math.random() < .15 ? 1 : 0]); }
+      const places = Math.random() < .25 ? 0 : 8 + Math.floor(Math.random() * 70);
+      const ame = Math.random() < .5 ? 'alu' : 'cu', l0 = 10 + 5 * Math.floor(Math.random() * 7);
+      const exp = { etat: 'neuf', type: 'simple', ccpc: places >= 20 ? 'ECP-3D' : 'ECP-2D', ame, colMode: 'cable', chauffage: 'non', distri: Math.random() < .5 ? 'CCPI CPF' : 'CCPI mixte', sg: 'hors', parking: 'res', places, l0, levels };
+      const tot = levels.flat().reduce((s, v, j) => s + v * POW[j % 4], 0), n = levels.flat().reduce((a, b) => a + b, 0);
+      if (tot * coefFois(n) * 1000 / (SQ3 * 400) > 185) continue;
+      const desc = levels.map((l, i) => `${lvlName(i)} : ${l.map((v, j) => v ? `${v} × ${POW[j]} kVA` : '').filter(Boolean).join(' + ')}`).join(' · ');
+      return {
+        id: 'random', name: 'Exercice aléatoire', exp,
+        stmt: `<b>Immeuble neuf, colonne simple</b>, sans chauffage électrique, clients monophasés.<br>${desc}.<br>
+Coffret <b>${exp.ccpc}</b>, colonne en câble <b>${ame === 'alu' ? 'aluminium' : 'cuivre'}</b>, distributeurs <b>${exp.distri}</b>, SG hors colonne.<br>
+${places ? `Parking <b>résidentiel de ${places} places</b>.` : '<b>Pas de parking.</b>'} Liaison coffret → 1er distributeur : <b>${l0} m</b>. Hauteur d’étage 3 m.`
+      };
+    }
+  }
+  const LIBRE = { id: 'libre', name: 'Étude libre (sans correction)', exp: null, stmt: 'Aucun énoncé : saisis ton propre immeuble, rien n’est corrigé.' };
+
+  /* ---------- État ---------- */
+  const fresh = scen => ({
+    scen, cur: 'dossier', ok: {}, err: {}, tab: 'racc', poseOpen: false,
+    d: { etude: '', affaire: '', auteur: '', etat: 'neuf', type: '', ccpc: '', tol: 0, terre: 'cu', poste: 'non', ame: 'alu', colMode: 'cable', chauffage: '', niv1: 0, parcours: 'int', cable: 'U-1000R2V', pose: 'chemin', sg: '', distri: '', parking: 'res', places: '', domB: 'reserve', depart: 'colonne', levels: [], l0: '', h: 3, secL0: '', secCol: '', diAme: 'cu', diSec: '', diLen: {}, trav: 2, pdcTrav: '', lTrav: 25 }
+  });
+  let S = store.get('esim', null);
+  if (!S || !S.scen) S = fresh(CHILLY);
+  const save = () => store.set('esim', S);
+  const exp = () => S.scen.exp;
+
+  /* ---------- Calculs ---------- */
+  function lvlKva(l) { return l.reduce((s, v, j) => s + (+v || 0) * POW[j], 0); }
+  function lvlN(l) { return l.reduce((s, v) => s + (+v || 0), 0); }
+  function calc(secL0 = +S.d.secL0, secCol = +S.d.secCol, ame = S.d.ame) {
+    const L = S.d.levels, rho = RHO[ame], rows = []; let cum = 0;
+    for (let i = 0; i < L.length; i++) {
+      const above = L.slice(i), n = above.reduce((s, l) => s + lvlN(l), 0), kva = above.reduce((s, l) => s + lvlKva(l), 0), c = n <= 1 ? 1 : coefFois(n), p = kva * c;
+      const I = p * 1000 / (SQ3 * 400), len = i === 0 ? (+S.d.l0 || 0) : (+S.d.h || 3), sec = i === 0 ? secL0 : secCol;
+      const du = sec ? SQ3 * I * len * rho / sec : NaN, pc = 100 * du / 400; cum += pc;
+      rows.push({ i, n, kva, c, p, I, len, sec, du, pc, cum });
+    }
+    return rows;
+  }
+  const limI = () => 200 * (1 + (+S.d.tol || 0) / 100);
+  function colOk(secL0, secCol, ame) { const r = calc(secL0, secCol, ame); return r.length && r[0].I <= limI() && r.at(-1).cum <= LIM_COL; }
+  function minCol(ame = S.d.ame) { for (const a of SEC_COL[ame]) for (const b of SEC_COL[ame]) if (b <= a && colOk(a, b, ame)) return [a, b]; return null; }
+  function diLen(i, k) { const v = S.d.diLen[i + '-' + k]; return v === undefined ? 8 + ((i * 7 + k * 5) % 13) : +v; }
+  function diList(sec = +S.d.diSec, ame = S.d.diAme) {
+    const rows = calc(), out = [];
+    S.d.levels.forEach((l, i) => { let k = 0; l.forEach((v, j) => { for (let m = 0; m < (+v || 0); m++, k++) { const I = POW[j] * 1000 / 230, L = diLen(i, k), pc = sec ? 100 * 2 * I * L * RHO[ame] / sec / 230 : NaN; out.push({ i, k, kva: POW[j], I, L, pc, tot: (rows[i] ? rows[i].cum : 0) + pc }); } }); });
+    return out;
+  }
+  function minDi(ame = S.d.diAme) { return SEC_DI[ame].find(s => diList(s, ame).every(d => d.tot <= LIM_TOT)); }
+
+  /* ---------- Vérifications par écran ---------- */
+  const CHECK = {
+    dossier() { const e = []; if (!S.d.affaire.trim()) e.push(['Le champ « Affaire » est obligatoire.']); if (!S.d.auteur.trim()) e.push(['Le champ « Étude réalisée par » est obligatoire.']); if (S.d.etude !== 'cf') e.push(['Choisis le type d’étude.', 'Pour une colonne de logements : « Courant fort uniquement ».']); return e; },
+    type() { const e = [], x = exp(); if (!S.d.type) e.push(['Choisis un type de colonne.']); if (x && S.d.etat !== x.etat) e.push(['Onglet Neuf / Existant incorrect.', 'L’énoncé parle d’un immeuble neuf.']); if (x && S.d.type && S.d.type !== x.type) e.push(['Mauvais type de colonne.', 'Une seule colonne dessert tous les étages, sans local technique : colonne simple.']); return e; },
+    param() {
+      const e = [], x = exp(), d = S.d;
+      if (!d.ccpc) e.push(['Raccordement au réseau : choisis le type de CCPC.']);
+      if (!d.chauffage) e.push(['Colonne : indique s’il y a du chauffage électrique.']);
+      if (!d.distri) e.push(['Type de distributeur : choisis-en un.']);
+      if (!d.sg) e.push(['SG hors colonne : indique où sont les services généraux.']);
+      if (d.places === '') e.push(['Raccordement IRVE : saisis le nombre de places (0 s’il n’y a pas de parking).']);
+      if (!x) return e;
+      if (d.ccpc && d.ccpc !== x.ccpc) e.push(['Raccordement au réseau : CCPC incorrect.', x.ccpc === 'ECP-3D' ? 'Il faut un départ de plus pour le tarif jaune du parking : coffret à 3 départs.' : 'Pas de départ supplémentaire demandé : un coffret à 2 départs suffit.']);
+      if (d.ame !== x.ame) e.push(['Colonne : mauvaise nature d’âme.', 'Relis l’énoncé : cuivre ou aluminium ?']);
+      if (d.colMode !== x.colMode) e.push(['Colonne : l’énoncé demande une colonne en câble.']);
+      if (d.chauffage && d.chauffage !== x.chauffage) e.push(['Colonne : chauffage électrique mal renseigné.', 'Il change les coefficients de foisonnement : l’énoncé dit « sans chauffage électrique ».']);
+      if (d.distri && d.distri !== x.distri) e.push(['Type de distributeur incorrect.', 'L’énoncé impose ' + x.distri + '.']);
+      if (d.sg && d.sg !== x.sg) e.push(['SG : l’énoncé les met hors colonne.']);
+      if (d.places !== '' && +d.places !== x.places) e.push(['IRVE : nombre de places incorrect.']);
+      if (d.parking !== x.parking) e.push(['IRVE : type de parking incorrect.', 'Parking d’immeuble d’habitation = résidentiel.']);
+      return e;
+    },
+    niveaux() {
+      const e = [], x = exp(), L = S.d.levels;
+      if (!L.length) e.push(['Ajoute au moins un niveau avec le bouton +.']);
+      if (L.some(l => !lvlN(l))) e.push(['Un niveau n’a aucun client : supprime-le ou remplis-le.']);
+      if (S.d.l0 === '' || +S.d.l0 <= 0) e.push(['Niveau 0 : saisis la longueur de la liaison coffret → premier distributeur.']);
+      if (!x) return e;
+      if (L.length !== x.levels.length) e.push([`Nombre de niveaux incorrect (${L.length} au lieu de ${x.levels.length}).`, 'Compte le RDC comme niveau 0.']);
+      x.levels.forEach((xl, i) => { if (L[i] && xl.some((v, j) => (+L[i][j] || 0) !== v)) e.push([`${lvlName(i)} : répartition des clients incorrecte.`, `Attendu : ${xl.map((v, j) => v ? v + ' × ' + POW[j] + ' kVA' : '').filter(Boolean).join(' + ')}.`]); });
+      if (+S.d.l0 !== x.l0) e.push(['Longueur de liaison incorrecte.', 'L’énoncé donne ' + x.l0 + ' m.']);
+      return e;
+    },
+    calcul() {
+      const e = [], w = []; if (!S.d.secL0 || !S.d.secCol) { e.push(['Choisis la section de la liaison et celle de la colonne.']); return e; }
+      const r = calc();
+      if (+S.d.secCol > +S.d.secL0) e.push(['La colonne ne peut pas être plus grosse que la liaison qui l’alimente.']);
+      if (r[0].I > limI()) e.push([`Colonne surchargée : ${f(r[0].I, 0)} A > ${f(limI(), 0)} A.`, 'Augmente le seuil de tolérance ou passe en colonne double.']);
+      if (r.at(-1).cum > LIM_COL) e.push([`ΔU au dernier distributeur = ${f(r.at(-1).cum)} % > ${LIM_COL} %.`, 'Augmente la section (la liaison d’abord : c’est elle qui porte le plus de courant).']);
+      const m = minCol(); if (!e.length && m && (m[0] !== +S.d.secL0 || m[1] !== +S.d.secCol)) w.push(['Ça passe, mais c’est surdimensionné.', `La solution la plus économique est liaison ${m[0]} mm² / colonne ${m[1]} mm². Un câble plus gros coûte plus cher : en étude, on prend la plus petite section qui respecte les critères.`]);
+      return e.concat(w.map(x => ['⚠ ' + x[0], x[1], true]));
+    },
+    di() { const e = []; if (!S.d.diSec) { e.push(['Choisis la section des DI.']); return e; } const bad = diList().filter(d => d.tot > LIM_TOT); if (bad.length) e.push([`${bad.length} dérivation(s) dépassent ${LIM_TOT} % au total.`, 'Augmente la section des DI ou passe-les en cuivre.']); const m = minDi(); if (!bad.length && m && m !== +S.d.diSec) e.push(['⚠ Ça passe, mais c’est surdimensionné.', `La plus petite section qui convient est ${m} mm² (${S.d.diAme === 'cu' ? 'cuivre' : 'alu'}).`, true]); return e; },
+    irve() { const e = []; if (+S.d.places > 0) { if (!(+S.d.trav >= 1)) e.push(['Saisis le nombre de travées.']); if (S.d.pdcTrav === '') e.push(['Saisis le nombre de points de charge par travée.']); } return e; },
+    schema() { return []; },
+    complet() { return []; }
+  };
+
+  /* ---------- Rendu des écrans ---------- */
+  const sel = (b, opts, v) => `<select data-b="${b}">${opts.map(o => { const [val, txt] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(val)}"${String(v) === String(val) ? ' selected' : ''}>${esc(txt)}</option>`; }).join('')}</select>`;
+  const inp = (b, v, num = true, ph = '') => `<input data-b="${b}" value="${esc(v)}"${num ? ' inputmode="decimal" data-num' : ''} placeholder="${esc(ph)}">`;
+  const fld = (label, html) => `<div class="es-f"><label>${label}</label>${html}</div>`;
+  const radio = (b, val, cur, txt) => `<label class="es-r"><input type="radio" name="${b}" data-b="${b}" value="${val}"${cur === val ? ' checked' : ''}> ${txt}</label>`;
+  const HELP = {
+    dossier: 'Première étape : l’identité de l’étude. Pour une colonne de logements on fait une étude « Courant fort uniquement ». La case « Étude uniquement IRVE » sert pour un immeuble existant où on n’ajoute que la recharge.',
+    type: 'Colonne simple : une colonne dessert tous les étages. Petit collectif : quelques logements, souvent sans gaine. Local technique : compteurs regroupés dans un local. Colonne double / multiple : quand la puissance dépasse ce qu’une colonne de 200 A peut porter, ou plusieurs cages d’escalier.',
+    param: 'Le cœur de l’étude : type de coffret (CCPC), nature et mode de la colonne, chauffage électrique (il change les coefficients de foisonnement), distributeurs d’étage, services généraux et raccordement IRVE.',
+    niveaux: 'On saisit des puissances normalisées (6, 9, 12 kVA…), jamais le bilan détaillé. Elium additionne et applique le foisonnement selon le nombre de clients alimentés par chaque tronçon.',
+    calcul: 'Chaque tronçon porte les clients des niveaux situés au-dessus : plus on monte, moins il y a de courant. Le tronçon 0 est la liaison coffret → 1er distributeur. Défi : trouve la plus petite section qui respecte les critères.',
+    di: 'Une dérivation individuelle par logement, du distributeur au compteur. Pas de foisonnement : un logement peut appeler toute sa puissance. La ΔU totale = ΔU cumulée de la colonne à ce niveau + ΔU de la DI.',
+    irve: 'La Pirve est la puissance réservée pour la recharge (décret 2020-1696). Si les points de charge installés demandent plus que la Pirve, il faut un pilotage de la charge.',
+    schema: 'Vérifie que le schéma ressemble à ton plan : coffret, liaison, colonne, distributeurs à chaque niveau, parking.',
+    complet: 'Le dossier de branchement que tu envoies au GRD (Enedis). Ici tu as en plus ta note d’entraînement.'
+  };
+  const R = {
+    dossier() {
+      const d = S.d;
+      return `<div class="es-grid">${fld('Type d’étude', radio('etude', 'cf', d.etude, 'Courant fort uniquement') + radio('etude', 'irve', d.etude, 'Étude uniquement IRVE'))}${fld('N° d’étude', `<input value="Etude0001" disabled>`)}${fld('Affaire *', inp('affaire', d.affaire, false, 'ex. Chilly bât. A'))}${fld('Étude réalisée par *', inp('auteur', d.auteur, false, 'ex. BOULAY Noë'))}</div>`;
+    },
+    type() {
+      const d = S.d, T = [['simple', 'Colonne simple', '<rect x="20" y="8" width="40" height="64" fill="none" stroke="#333"/><line x1="40" y1="8" x2="40" y2="72" stroke="#d22a2a" stroke-width="3"/>' + [20, 36, 52].map(y => `<rect x="35" y="${y}" width="10" height="7" fill="#d22a2a"/>`).join('')], ['petit', 'Petit collectif', '<rect x="15" y="34" width="50" height="38" fill="none" stroke="#333"/><line x1="40" y1="40" x2="40" y2="72" stroke="#d22a2a" stroke-width="3"/>'], ['local', 'Local technique', '<rect x="20" y="8" width="40" height="64" fill="none" stroke="#333"/><rect x="24" y="56" width="32" height="14" fill="#d22a2a"/>'], ['double', 'Colonne double', '<rect x="12" y="8" width="56" height="64" fill="none" stroke="#333"/><line x1="30" y1="8" x2="30" y2="72" stroke="#d22a2a" stroke-width="3"/><line x1="50" y1="8" x2="50" y2="72" stroke="#d22a2a" stroke-width="3"/>'], ['multiple', 'Colonne multiple', '<rect x="6" y="8" width="68" height="64" fill="none" stroke="#333"/>' + [22, 40, 58].map(x => `<line x1="${x}" y1="8" x2="${x}" y2="72" stroke="#d22a2a" stroke-width="3"/>`).join('')]];
+      return `<div class="es-tabs">${[['neuf', 'Neuf'], ['existant', 'Existant']].map(([v, t]) => `<button data-set="etat" data-v="${v}" class="${d.etat === v ? 'on' : ''}">${t}</button>`).join('')}</div>
+      <div class="es-types">${T.map(([v, t, g]) => `<button data-set="type" data-v="${v}" class="${d.type === v ? 'on' : ''}"><svg viewBox="0 0 80 80" width="64" height="64">${g}</svg><span>${t}</span></button>`).join('')}</div>`;
+    },
+    param() {
+      const d = S.d, tab = S.tab;
+      const tabs = `<div class="es-tabs">${PARAM_TABS.map(([k, t]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+      let body = '';
+      if (tab === 'racc') body = `<div class="es-grid">${fld('Circuit de terre', sel('terre', [['alu', 'Aluminium'], ['cu', 'Cuivre']], d.terre))}${fld('Seuil de tolérance colonne 200 A', sel('tol', [['0', '0 % (200 A)'], ['2.5', '2,5 % (205 A)'], ['5', '5 % (210 A)']], d.tol))}${fld('Poste intégré au bâtiment', sel('poste', [['non', 'Non'], ['oui', 'Oui']], d.poste))}${fld('Type de CCPC *', sel('ccpc', [['', '— choisir —'], 'ECP-2D', 'ECP-3D', 'CCPC fausse coupure', 'Coffret REMBT'], d.ccpc))}</div>`;
+      if (tab === 'col') body = `<div class="es-grid">${fld('Colonne montante', sel('colMode', [['cable', 'En câble'], ['barres', 'En barres']], d.colMode))}${fld('Nature de l’âme', sel('ame', [['alu', 'Aluminium'], ['cu', 'Cuivre']], d.ame))}${fld('Chauffage électrique *', sel('chauffage', [['', '— choisir —'], ['non', 'Non'], ['oui', 'Oui']], d.chauffage))}${fld('Niveau du 1er distributeur', `<input value="0" disabled>`)}</div>
+        <button data-act="pose">Conditions de pose…</button>${S.poseOpen ? R.pose() : ''}`;
+      if (tab === 'sg') body = `<div class="es-grid">${fld('Services généraux *', sel('sg', [['', '— choisir —'], ['hors', 'Hors colonne (compteur à part)'], ['colonne', 'Sur la colonne']], d.sg))}</div>`;
+      if (tab === 'distri') body = `<div class="es-grid">${fld('Type de distributeur *', sel('distri', [['', '— choisir —'], 'CCPI mixte', 'CCPI CPF'], d.distri))}</div>`;
+      if (tab === 'irve') body = `<div class="es-grid">${fld('Domaine A · type de parking', sel('parking', [['res', 'Résidentiel'], ['pub', 'Salariés / usage public']], d.parking))}${fld('Nombre total de places *', inp('places', d.places, true, '0 si pas de parking'))}${fld('Domaine B', sel('domB', [['1410', 'Équiper en NF C 14-100'], ['1510', 'Équiper en NF C 15-100'], ['reserve', 'Réserver la puissance seulement']], d.domB))}${fld('Départ IRVE', sel('depart', [['colonne', 'Sur la colonne'], ['ecp3d', 'Sur l’ECP-3D'], ['ecp2d', 'Sur un 2e ECP-2D']], d.depart))}</div><div class="es-live"></div>`;
+      return tabs + `<div class="es-tabbody">${body}</div><p class="es-small">* obligatoire · les 5 onglets sont vérifiés quand tu valides.</p>`;
+    },
+    pose() {
+      const d = S.d, m = { chemin: ['Sur chemin de câbles perforé / treillis', 'E', 1], mur: ['Fixé sur mur', 'C', 1], plafond: ['Fixé au plafond', 'C', 0.95], gaine: ['Sous conduit en gaine', 'B', 0.9] }, cur = m[d.pose];
+      return `<div class="es-modal"><b>Conditions de pose</b><div class="es-grid">${fld('Parcours', sel('parcours', [['int', 'Intérieur apparent h > 2 m'], ['enterre', 'Enterré']], d.parcours))}${fld('Type de câble', sel('cable', ['U-1000R2V', 'U1000AR2V', 'H07RN-F'], d.cable))}${fld('Mode de pose', sel('pose', Object.entries(m).map(([k, v]) => [k, v[0]]), d.pose))}</div>
+      <p>Méthode de référence : <b>${cur[1]}</b> · facteur de pose indicatif : <b>${String(cur[2]).replace('.', ',')}</b> <span class="es-small">(valeurs d’illustration ; Elium affiche les siennes)</span>. Plus la pose évacue mal la chaleur, plus le câble doit être gros.</p></div>`;
+    },
+    niveaux() {
+      const d = S.d;
+      const rows = d.levels.map((l, i) => `<tr><td><b>${lvlName(i)}</b></td>${POW.map((p, j) => `<td>${inp(`levels.${i}.${j}`, l[j] || '', true)}</td>`).join('')}<td class="r" data-live="n${i}"></td><td class="r" data-live="k${i}"></td><td><button data-act="del" data-i="${i}" title="Supprimer">✕</button></td></tr>`).reverse().join('');
+      return `<div class="es-grid">${fld('Niveau 0 · liaison coffret → 1er distributeur (m)', inp('l0', d.l0))}${fld('Hauteur d’étage (m)', inp('h', d.h))}</div>
+      <div class="scroll"><table class="es-t"><thead><tr><th>Niveau</th>${POW.map(p => `<th>${p} kVA mono</th>`).join('')}<th class="r">Clients</th><th class="r">kVA</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="8" class="es-small">Aucun niveau : clique sur + pour ajouter le RDC.</td></tr>'}</tbody></table></div>
+      <button data-act="add" class="es-plus">+ Ajouter un niveau</button><div class="es-live"></div>`;
+    },
+    calcul() {
+      const d = S.d;
+      return `<div class="es-grid">${fld('Section liaison (mm², ' + (d.ame === 'cu' ? 'cuivre' : 'alu') + ')', sel('secL0', [['', '—']].concat(SEC_COL[d.ame].map(s => [s, '3 × ' + s])), d.secL0))}${fld('Section colonne (mm²)', sel('secCol', [['', '—']].concat(SEC_COL[d.ame].map(s => [s, '3 × ' + s])), d.secCol))}</div><div class="es-live"></div>`;
+    },
+    di() {
+      const d = S.d;
+      const lv = d.levels.map((l, i) => { let k = 0, cells = ''; l.forEach((v, j) => { for (let m = 0; m < (+v || 0); m++, k++) cells += `<div class="es-di"><span>Lgt ${k + 1} · ${POW[j]} kVA</span>${inp(`diLen.${i}-${k}`, diLen(i, k))}<i data-live="di${i}-${k}"></i></div>`; }); return `<div class="es-lv"><b>${lvlName(i)}</b> <span data-live="lv${i}"></span><div class="es-dis">${cells}</div></div>`; }).reverse().join('');
+      return `<div class="es-grid">${fld('Âme des DI', sel('diAme', [['cu', 'Cuivre'], ['alu', 'Aluminium']], d.diAme))}${fld('Section des DI (mm², 2 conducteurs)', sel('diSec', [['', '—']].concat(SEC_DI[d.diAme].map(s => [s, '2 × ' + s])), d.diSec))}</div>
+      <p class="es-small">Longueurs pré-remplies fictives : remplace-les par celles du métré Enedis de ton projet.</p><div class="es-live"></div>${lv}`;
+    },
+    irve() {
+      const d = S.d; if (!(+d.places > 0)) return '<p>Pas de parking dans cette étude : rien à configurer. Tu peux passer à l’écran suivant.</p>';
+      return `<div class="es-grid">${fld('Nombre de travées', inp('trav', d.trav))}${fld('Points de charge 7,4 kVA par travée', inp('pdcTrav', d.pdcTrav))}${fld('Longueur moyenne d’une travée (m)', inp('lTrav', d.lTrav))}</div><div class="es-live"></div>`;
+    },
+    schema() { return svgSchema(); },
+    complet() { return report(); }
+  };
+
+  /* ---------- Zones « live » ---------- */
+  const LIVE = {
+    param(el) { if (S.tab !== 'irve') return; const p = +S.d.places; el.innerHTML = p > 0 ? (S.d.parking === 'res' ? `Pirve minimale réglementaire : <b>${f(pirve(p), 1)} kVA</b> (${p} places, résidentiel).` : 'Usage public : la Pirve suit un autre tableau, non simulé ici. Vérifie dans Elium.') : 'Pas de parking : Pirve = 0.'; },
+    niveaux(el) {
+      let n = 0, k = 0; S.d.levels.forEach((l, i) => { const a = lvlN(l), b = lvlKva(l); n += a; k += b; const x = root.querySelector(`[data-live="n${i}"]`), y = root.querySelector(`[data-live="k${i}"]`); if (x) x.textContent = a; if (y) y.textContent = b; });
+      el.innerHTML = `<div class="es-sum"><div><span>Total clients</span><b>${n}</b></div><div><span>Total puissance limitée</span><b>${k} kVA</b></div><div><span>Coefficient (${n} clients)</span><b>${n > 1 ? f(coefFois(n)) : 1}</b></div><div><span>Puissance foisonnée</span><b>${f(k * (n > 1 ? coefFois(n) : 1), 1)} kVA</b></div></div>`;
+    },
+    calcul(el) {
+      if (!S.d.levels.length) { el.innerHTML = '<p class="bad">Aucun niveau saisi.</p>'; return; }
+      const r = calc(), li = limI();
+      el.innerHTML = `<div class="scroll"><table class="es-t"><thead><tr><th>Tronçon</th><th class="r">Clients alimentés</th><th class="r">kVA</th><th class="r">Coef.</th><th class="r">kVA foisonnés</th><th class="r">I (A)</th><th class="r">L (m)</th><th class="r">Section</th><th class="r">ΔU (%)</th><th class="r">ΔU cumulée (%)</th></tr></thead><tbody>${r.map(x => `<tr><td>${x.i === 0 ? 'Liaison → RDC' : lvlName(x.i - 1) + ' → ' + lvlName(x.i)}</td><td class="r">${x.n}</td><td class="r">${x.kva}</td><td class="r">${f(x.c)}</td><td class="r">${f(x.p, 1)}</td><td class="r ${x.I > li ? 'es-bad' : ''}">${f(x.I, 1)}</td><td class="r">${f(x.len)}</td><td class="r">${x.sec || '—'}</td><td class="r">${f(x.pc, 3)}</td><td class="r ${x.cum > LIM_COL ? 'es-bad' : x.cum > .8 * LIM_COL ? 'es-warn' : 'es-good'}">${f(x.cum, 3)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="es-sum"><div><span>I en pied de colonne</span><b class="${r[0].I > li ? 'bad' : 'ok'}">${f(r[0].I, 1)} A / ${f(li, 0)} A</b></div><div><span>ΔU au dernier distributeur</span><b class="${r.at(-1).cum > LIM_COL ? 'bad' : 'ok'}">${f(r.at(-1).cum, 2)} % / ${LIM_COL} %</b></div></div>
+      <p class="es-small">ΔU = √3 × I × L × ρ / S (cos φ = 1), ρ ${S.d.ame === 'cu' ? 'cuivre 0,0225' : 'alu 0,036'} Ω·mm²/m. Règle d’entraînement : ≤ ${LIM_COL} % jusqu’au dernier distributeur, ≤ ${LIM_TOT} % au total avec la DI (budget simplifié, Elium applique ses propres seuils).</p>`;
+    },
+    di(el) {
+      const L = diList(); let bad = 0;
+      L.forEach(d => { const c = root.querySelector(`[data-live="di${d.i}-${d.k}"]`); if (c) { c.textContent = Number.isFinite(d.tot) ? f(d.tot, 2) + ' %' : '—'; c.className = d.tot > LIM_TOT ? 'es-bad' : Number.isFinite(d.tot) ? 'es-good' : ''; } if (d.tot > LIM_TOT) bad++; });
+      S.d.levels.forEach((l, i) => { const s = root.querySelector(`[data-live="lv${i}"]`); if (s) { const ok = S.d.diSec && L.filter(d => d.i === i).every(d => d.tot <= LIM_TOT); s.innerHTML = S.d.diSec ? (ok ? '<span class="es-chk">✔</span>' : '<span class="es-x">✘</span>') : ''; } });
+      el.innerHTML = S.d.diSec ? `<p>${bad ? `<span class="bad">${bad} DI au-dessus de ${LIM_TOT} %.</span>` : `<span class="ok">Toutes les DI respectent ${LIM_TOT} % au total.</span>`} <span class="es-small">ΔU DI = 2 × I × L × ρ / S, I = kVA / 230 V (pas de foisonnement).</span></p>` : '';
+    },
+    irve(el) {
+      const d = S.d, p = +d.places; if (!(p > 0)) return; const pr = d.parking === 'res' ? pirve(p) : NaN, pdc = (+d.trav || 0) * (+d.pdcTrav || 0), inst = pdc * 7.4, I = pr * 1000 / (SQ3 * 400);
+      el.innerHTML = `<div class="es-sum"><div><span>Pirve réservée</span><b>${f(pr, 1)} kVA</b></div><div><span>I tronçon commun</span><b>${f(I, 1)} A</b></div><div><span>Points de charge</span><b>${pdc}</b></div><div><span>Puissance installée</span><b>${f(inst, 1)} kVA</b></div></div>
+      <p>${pdc > p ? '<span class="bad">Plus de points de charge que de places.</span>' : inst > pr ? `<span class="es-warnt">La puissance installée dépasse la Pirve : il faut un <b>pilotage de la charge</b> (les bornes se partagent les ${f(pr, 1)} kVA).</span>` : pdc ? '<span class="ok">La Pirve couvre tous les points de charge sans pilotage.</span>' : ''}</p>`;
+    }
+  };
+
+  /* ---------- Schéma ---------- */
+  function svgSchema() {
+    const L = S.d.levels, n = L.length; if (!n) return '<p>Saisis d’abord les niveaux.</p>';
+    const H = 46, top = 20, W = 640, base = top + n * H, park = +S.d.places > 0;
+    let g = `<rect x="180" y="${top}" width="380" height="${n * H}" fill="#fafbfd" stroke="#555"/>`;
+    L.forEach((l, i) => { const y = base - (i + 1) * H; g += `<line x1="180" y1="${y + H}" x2="560" y2="${y + H}" stroke="#bbb"/><text x="190" y="${y + 27}" font-size="13" font-weight="700">${lvlName(i)}</text><rect x="262" y="${y + 15}" width="22" height="16" fill="#d22a2a"/><text x="295" y="${y + 27}" font-size="12">${l.map((v, j) => v ? v + ' × ' + POW[j] + ' kVA' : '').filter(Boolean).join(' + ')}</text>`; });
+    g += `<line x1="273" y1="${top + 15}" x2="273" y2="${base + 30}" stroke="#d22a2a" stroke-width="4"/><line x1="70" y1="${base + 30}" x2="273" y2="${base + 30}" stroke="#d22a2a" stroke-width="4"/>`;
+    g += `<rect x="30" y="${base + 12}" width="80" height="36" rx="4" fill="#1c2230"/><text x="70" y="${base + 35}" fill="#fff" font-size="12" text-anchor="middle">${esc(S.d.ccpc || 'CCPC ?')}</text><text x="170" y="${base + 24}" font-size="11" text-anchor="middle">${S.d.l0 || '?'} m · ${S.d.secL0 ? '3 × ' + S.d.secL0 : '?'}</text>`;
+    if (park) g += `<line x1="70" y1="${base + 48}" x2="70" y2="${base + 80}" stroke="#138a8a" stroke-width="3"/><rect x="30" y="${base + 80}" width="300" height="34" rx="4" fill="#e6f5f5" stroke="#138a8a"/><text x="40" y="${base + 102}" font-size="12">Parking ${S.d.places} places · Pirve ${f(pirve(+S.d.places), 1)} kVA</text>`;
+    if (S.d.sg === 'hors') g += `<rect x="400" y="${base + 12}" width="160" height="30" rx="4" fill="#fff7ec" stroke="#df8516"/><text x="480" y="${base + 32}" font-size="12" text-anchor="middle">SG hors colonne</text>`;
+    return `<svg viewBox="0 0 ${W} ${base + (park ? 125 : 60)}" class="es-svg" font-family="system-ui">${g}</svg>`;
+  }
+
+  /* ---------- Dossier complet + note ---------- */
+  function report() {
+    const r = S.d.levels.length ? calc() : [], n = S.d.levels.reduce((s, l) => s + lvlN(l), 0), kva = S.d.levels.reduce((s, l) => s + lvlKva(l), 0);
+    const errs = Object.values(S.err).reduce((a, b) => a + b, 0), all = SCR.slice(0, 7).every(([k]) => S.ok[k]);
+    const note = Math.max(0, 20 - 1.5 * errs);
+    const lines = SCR.slice(0, 7).map(([k, t]) => `<tr><td>${t}</td><td>${S.ok[k] ? '<span class="ok">validé</span>' : '<span class="bad">non validé</span>'}</td><td class="r">${S.err[k] || 0}</td></tr>`).join('');
+    return `<div class="es-sum"><div><span>Clients</span><b>${n}</b></div><div><span>Puissance limitée</span><b>${kva} kVA</b></div><div><span>Puissance foisonnée</span><b>${r[0] ? f(r[0].p, 1) : '—'} kVA</b></div><div><span>I pied de colonne</span><b>${r[0] ? f(r[0].I, 1) : '—'} A</b></div><div><span>Liaison / colonne</span><b>${S.d.secL0 || '—'} / ${S.d.secCol || '—'} mm²</b></div><div><span>DI</span><b>${S.d.diSec ? '2 × ' + S.d.diSec + ' ' + (S.d.diAme === 'cu' ? 'Cu' : 'Alu') : '—'}</b></div><div><span>Pirve</span><b>${+S.d.places > 0 ? f(pirve(+S.d.places), 1) + ' kVA' : '0'}</b></div><div><span>ΔU dernier distributeur</span><b>${r.at(-1) ? f(r.at(-1).cum, 2) : '—'} %</b></div></div>
+    ${S.scen.exp ? `<h4 style="margin-top:14px">Ta note d’entraînement : <span class="${note >= 14 ? 'ok' : note >= 10 ? '' : 'bad'}">${f(note, 1)} / 20</span></h4><p class="es-small">−1,5 point par validation refusée. Recommence le même scénario pour viser 20 / 20.</p><table class="es-t"><tr><th>Écran</th><th>État</th><th class="r">Erreurs</th></tr>${lines}</table>` : ''}
+    <p>${all ? '<b class="ok">Étude complète.</b> Dans le vrai Elium, c’est ici que tu fais l’aperçu avant impression et l’export du dossier de branchement pour le GRD.' : '<b class="bad">Il reste des écrans à valider.</b>'}</p><button data-act="print">Imprimer ce récapitulatif</button>`;
+  }
+
+  /* ---------- Squelette + événements ---------- */
+  function idx(k) { return SCR.findIndex(s => s[0] === k); }
+  function unlocked(k) { const i = idx(k); return i === 0 || SCR.slice(0, i).every(([kk]) => S.ok[kk] || kk === 'schema'); }
+  function render() {
+    const curI = idx(S.cur);
+    root.innerHTML = `<div class="es-top"><div class="es-f"><label>Scénario</label><select data-scen>${[CHILLY, { id: 'random', name: 'Exercice aléatoire (nouvel immeuble)' }, LIBRE].map(s => `<option value="${s.id}"${S.scen.id === s.id ? ' selected' : ''}>${s.name}</option>`).join('')}</select></div><button data-act="reset">Recommencer à zéro</button>${S.scen.id === 'random' ? '<button data-act="newrand">Autre immeuble</button>' : ''}</div>
+    <div class="es-enonce"><b>Énoncé</b><div>${S.scen.stmt}</div></div>
+    <div class="es-win">
+      <div class="es-title"><span>ELIUM 4.1 — simulateur d’entraînement</span><span>Étude n° Etude0001 · ${esc(S.d.affaire || 'sans nom')}</span></div>
+      <div class="es-bar">${SCR.map(([k, t], i) => `<button data-go="${k}" class="${k === S.cur ? 'on' : ''} ${S.ok[k] ? 'done' : ''}" ${unlocked(k) ? '' : 'disabled'}>${t}</button>`).join('')}</div>
+      <div class="es-body"><div class="es-h"><h4>${SCR[curI][1]}</h4><button data-act="help" class="es-q" title="Aide">?</button></div><div class="es-help" hidden>${HELP[S.cur]}</div>
+        <div class="es-screen">${R[S.cur]()}</div>
+        <div class="es-msg"></div>
+        <div class="es-act">${curI > 0 ? '<button data-act="prev">◀ Précédent</button>' : ''}${S.cur !== 'complet' ? '<button data-act="valid" class="es-valid">Valider</button>' : ''}</div></div>
+      <div class="es-status">${SCR.slice(0, 7).every(([k]) => S.ok[k]) ? 'Étude terminée à valider par le GRD' : 'Étude en cours de construction'}<span>${SCR.filter(([k]) => S.ok[k]).length} / ${SCR.length - 1} écrans validés</span></div>
+    </div>`;
+    live();
+  }
+  function live() { const el = root.querySelector('.es-live'); if (LIVE[S.cur]) LIVE[S.cur](el || document.createElement('div')); }
+  function setPath(path, v) { const p = path.split('.'); let o = S.d; while (p.length > 1) { const k = p.shift(); if (o[k] === undefined) o[k] = {}; o = o[k]; } o[p[0]] = v; }
+  function invalidateFrom(k) { const i = idx(k); SCR.slice(i).forEach(([kk]) => delete S.ok[kk]); }
+  function bind(e) {
+    const t = e.target; if (!t.dataset || !t.dataset.b) return;
+    let v = t.value; if ('num' in t.dataset) v = v === '' ? '' : (Number.isFinite(num(v)) ? num(v) : v);
+    if (t.dataset.b.startsWith('levels.')) { const [, i, j] = t.dataset.b.split('.'); S.d.levels[+i][+j] = v === '' ? 0 : +v || 0; }
+    else setPath(t.dataset.b, v);
+    if (t.dataset.b === 'ame') { S.d.secL0 = ''; S.d.secCol = ''; }
+    if (t.dataset.b === 'diAme') S.d.diSec = '';
+    invalidateFrom(S.cur); save();
+    if (e.type === 'change' && t.tagName !== 'INPUT') render(); else if (e.type === 'change' && t.type === 'radio') render(); else { live(); refreshBar(); }
+  }
+  function refreshBar() { root.querySelectorAll('.es-bar button').forEach(b => { b.classList.toggle('done', !!S.ok[b.dataset.go]); b.disabled = !unlocked(b.dataset.go); }); }
+  root.addEventListener('input', bind);
+  root.addEventListener('change', e => { if (e.target.matches('[data-scen]')) { const v = e.target.value; S = fresh(v === 'chilly' ? CHILLY : v === 'random' ? genRandom() : LIBRE); save(); render(); return; } bind(e); });
+  root.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.go) { S.cur = b.dataset.go; save(); render(); return; }
+    if (b.dataset.tab) { S.tab = b.dataset.tab; save(); render(); return; }
+    if (b.dataset.set) { S.d[b.dataset.set] = b.dataset.v; invalidateFrom(S.cur); save(); render(); return; }
+    const a = b.dataset.act;
+    if (a === 'help') { const h = root.querySelector('.es-help'); h.hidden = !h.hidden; }
+    if (a === 'pose') { S.poseOpen = !S.poseOpen; render(); }
+    if (a === 'add') { S.d.levels.push([0, 0, 0, 0]); invalidateFrom('niveaux'); save(); render(); }
+    if (a === 'del') { S.d.levels.splice(+b.dataset.i, 1); invalidateFrom('niveaux'); save(); render(); }
+    if (a === 'prev') { S.cur = SCR[idx(S.cur) - 1][0]; save(); render(); }
+    if (a === 'reset') { S = fresh(S.scen.id === 'random' ? genRandom() : S.scen); save(); render(); }
+    if (a === 'newrand') { S = fresh(genRandom()); save(); render(); }
+    if (a === 'print') window.print();
+    if (a === 'valid') {
+      const res = CHECK[S.cur](), blocking = res.filter(x => !x[2]), msg = root.querySelector('.es-msg');
+      if (blocking.length) {
+        S.err[S.cur] = (S.err[S.cur] || 0) + 1; save();
+        msg.innerHTML = `<div class="es-err"><b>Elium refuse la validation :</b><ul>${blocking.map(x => `<li>${x[0]}${x[1] ? `<span class="es-hint">Indice : ${x[1]}</span>` : ''}</li>`).join('')}</ul></div>`;
+        return;
+      }
+      S.ok[S.cur] = true; const next = SCR[idx(S.cur) + 1][0]; save();
+      const warn = res.filter(x => x[2]);
+      S.cur = next; render();
+      root.querySelector('.es-msg').innerHTML = `<div class="es-okm">Écran validé.${warn.length ? warn.map(x => `<br><b>${x[0]}</b> ${x[1]}`).join('') : ''}</div>`;
+      root.querySelector('.es-win').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+  render();
+})();
 </script></body></html>

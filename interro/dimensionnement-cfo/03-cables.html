@@ -145,6 +145,88 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
  .timer{top:46px}
 }
 @media print{nav,.gen .act,.timer{display:none!important}}
+/* ===== Simulateur Elium ===== */
+.es-top,.bs-top{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:10px 0}
+.es-top .es-f,.bs-top .es-f{min-width:260px}
+.es-f label{display:block;font-size:12.5px;color:var(--muted)}
+.es-f input,.es-f select{width:100%;font:inherit;font-size:14.5px;padding:6px 8px;border:1px solid #b9bfca;border-radius:4px;background:#fff;color:var(--ink)}
+.es-f input:disabled{background:#eee;color:#777}
+.es-enonce{background:#fffbea;border:1px solid #f0dc8a;border-radius:10px;padding:10px 14px;margin:8px 0 12px;font-size:14.5px}
+.es-win{border:1px solid #8b93a5;border-radius:8px;overflow:hidden;background:#dcdee2;box-shadow:0 8px 24px rgba(20,30,60,.12)}
+.es-title{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:linear-gradient(#fdfdfd,#e9eaec);font-size:12px;padding:5px 10px;color:#333;border-bottom:1px solid #bbb}
+.es-bar{display:flex;flex-wrap:wrap;gap:3px;padding:7px;background:#3a3a3a}
+.es-bar button{background:#b32020;color:#fff;border:0;border-radius:3px;font-size:12px;padding:7px 9px;line-height:1.15;position:relative}
+.es-bar button:disabled{background:#6a6a6a;color:#bbb;opacity:1}
+.es-bar button.on{background:#ff3b3b;box-shadow:0 0 0 2px #fff inset}
+.es-bar button.done::after{content:"✔";position:absolute;top:-6px;right:-4px;background:#1d9a52;color:#fff;border-radius:99px;font-size:10px;width:15px;height:15px;display:grid;place-items:center}
+.es-body{background:#fff;margin:8px;border-radius:4px;padding:12px 14px;min-height:220px;font-size:14.5px}
+.es-h{display:flex;justify-content:space-between;align-items:center}
+.es-h h4{margin:0;color:#c21f1f;font-size:17px}
+.es-q{border-radius:99px;width:26px;height:26px;padding:0;background:#c21f1f;color:#fff;border:0;font-weight:700}
+.es-help{background:#f4effb;border-left:3px solid var(--violet);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0;font-size:14px}
+.es-screen{margin-top:10px}
+.es-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px 16px;margin:8px 0}
+.es-r{display:block;font-size:14.5px;padding:3px 0;color:var(--ink)!important}
+.es-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:2px solid #c21f1f;margin-bottom:8px}
+.es-tabs button{border:1px solid #ccc;border-bottom:0;border-radius:6px 6px 0 0;background:#eee;font-size:13px;padding:6px 11px;margin-right:2px}
+.es-tabs button.on{background:#c21f1f;color:#fff;border-color:#c21f1f}
+.es-tabbody{min-height:110px}
+.es-types{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}
+.es-types button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px;border:2px solid #ddd;border-radius:8px;background:#fff}
+.es-types button.on{border-color:#c21f1f;background:#fff1f1}
+.es-types span{font-size:13px;font-weight:650}
+.es-modal{border:1px solid #bbb;border-radius:8px;background:#f7f8fa;padding:10px 12px;margin-top:10px}
+.es-t{font-size:13.5px}.es-t th,.es-t td{padding:5px 7px}.es-t input{width:70px;padding:3px 5px;font-size:14px;border:1px solid #c5cad3;border-radius:4px}
+.es-plus{margin-top:6px}
+.es-sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:10px 0}
+.es-sum div{background:#f3f4f7;border-radius:6px;padding:6px 10px}.es-sum span{display:block;font-size:11.5px;color:var(--muted)}.es-sum b{font-size:16px}
+td.es-good{background:#e3f5ea}td.es-warn{background:#fff3dd}td.es-bad,.es-bad{background:#fbe0e0;color:#b02a2a;font-weight:700}
+.es-lv{border:1px solid #e2e5ea;border-radius:8px;padding:8px 10px;margin:8px 0}
+.es-dis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;margin-top:6px}
+.es-di{display:flex;align-items:center;gap:6px;font-size:13px;background:#fafbfc;border-radius:6px;padding:4px 6px}
+.es-di span{flex:1}.es-di input{width:56px;padding:3px 5px;border:1px solid #c5cad3;border-radius:4px;font-size:13.5px}
+.es-di i{font-style:normal;font-size:12px;min-width:52px;text-align:right;border-radius:4px;padding:1px 3px}
+i.es-good{background:#e3f5ea;color:#14753d}
+.es-chk{background:#1d9a52;color:#fff;border-radius:99px;padding:0 6px}.es-x{background:#d43f3f;color:#fff;border-radius:99px;padding:0 6px}
+.es-msg{margin-top:10px}
+.es-err{background:#fdeeee;border:1px solid #f1b9b9;border-radius:8px;padding:8px 12px}
+.es-err ul{margin:4px 0}.es-hint{display:block;color:var(--violet);font-size:13.5px}
+.es-okm{background:#eef8f2;border:1px solid #bfe6cf;border-radius:8px;padding:8px 12px}
+.es-act{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.es-valid{background:#c21f1f!important;color:#fff!important;border-color:#c21f1f!important;font-weight:700}
+.es-status{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#111;color:#fff;font-size:12px;padding:5px 10px}
+.es-small{font-size:12.5px;color:var(--muted)}
+.es-warnt{color:#a65f00}
+.es-svg{width:100%;max-width:680px;display:block;margin:auto}
+/* ===== Tableur bilan ===== */
+.bs-mode{margin:0}
+.bs-sheet{border:1px solid #b7c4b9;border-radius:6px;overflow:hidden;background:#fff;margin:10px 0}
+.bs-fx{display:flex;align-items:stretch;border-bottom:1px solid #cfd6d0;background:#f6f8f6;font-size:13.5px}
+.bs-fx span{padding:6px 10px;font-style:italic;font-weight:700;color:#217346;border-right:1px solid #cfd6d0}
+.bs-fxv{padding:6px 10px;font-family:Consolas,ui-monospace,monospace;min-height:30px}
+.bs-t{font-size:13px;margin:0;border-collapse:collapse}
+.bs-t th{background:#e9efe9;color:#2b3a2e;font-size:12px;position:sticky;top:0}
+.bs-t td,.bs-t th{padding:3px 5px;border:1px solid #dde3de;white-space:nowrap}
+.bs-e{width:62px;font:inherit;font-size:13px;border:0;background:transparent;padding:3px 2px;color:var(--ink)}
+.bs-e:focus,.bs-in:focus{outline:2px solid #217346;background:#fff}
+.bs-name{width:170px}.bs-gname{width:220px;font-weight:700}.bs-ks{width:52px;background:#fffbe6;border:1px solid #eadb9b;border-radius:3px;text-align:right}
+select.bs-e{width:auto}
+.bs-c{cursor:pointer;background:#fafcfa;font-variant-numeric:tabular-nums}
+.bs-in{width:78px;font:inherit;font-size:13px;text-align:right;border:1px solid #e0c96a;background:#fffbe6;border-radius:3px;padding:3px 4px}
+select.bs-in{width:auto;text-align:left}
+.bs-in.good{background:#dcf3e5;border-color:#1d9a52}.bs-in.bad{background:#fbe0e0;border-color:#d43f3f}
+.bs-g td{background:#217346;color:#fff}.bs-g .bs-gname{color:#fff}.bs-g .bs-gname:focus{color:var(--ink)}
+.bs-add,.bs-addg{font-size:12px;padding:2px 8px;margin-left:8px}
+.bs-g .bs-add{background:#fff;border-color:#fff}
+.bs-addg{margin:6px}
+.bs-tot td{background:#f1f5f1;font-weight:650}
+.bs-x{border:0;background:none;color:#b02a2a;padding:2px 6px}
+.bs-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:12px 0}
+.bs-small td{font-size:14px;white-space:normal}.bs-strong td{font-weight:700;background:#f6f8f6}
+.bs-ph{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fff}
+.bs-bar{display:flex;align-items:center;gap:8px;margin:6px 0}.bs-bar span{width:24px;font-weight:700}
+.bs-bar i{display:block;height:16px;background:#2f6fd6;border-radius:4px;min-width:2px}.bs-bar em{font-style:normal;font-size:13px}
+.bs-score{margin-top:8px;font-size:15px}
 </style></head><body><nav><div class="in"><a class="brand" href="index.html">Dimensionnement CFO</a><a href="01-slt.html">1 · SLT</a><a href="02-bilan.html">2 · Bilan</a><a href="03-cables.html" class="cur">3 · Câbles</a><a href="04-chute-tension.html">4 · ΔU</a><a href="05-icc-disjoncteurs.html">5 · Icc & disj.</a><a href="06-collectif-irve.html">6 · Collectif & IRVE</a><a href="07-elium.html">7 · Elium</a><a href="08-caneco.html">8 · Canéco</a><a href="09-interro-blanche.html">Interro blanche</a><a href="formulaire.html">Formulaire</a><a href="../../index.html" style="margin-left:auto">⌂ Tous les cours</a></div></nav><main>
 <div class="kicker">Chapitre 3</div><h1>Choisir la section d’un câble (NF C 15-100-1, 2024)</h1>
 <div class="essentiel"><b class="t">L’essentiel</b><ul>
@@ -609,4 +691,5 @@ document.addEventListener('DOMContentLoaded', () => {
   $$('[data-gen]').forEach(g => { if (!g.closest('#zone')) mountGen(g); });
   initProgress();
 });
+
 </script></body></html>

@@ -145,6 +145,88 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
  .timer{top:46px}
 }
 @media print{nav,.gen .act,.timer{display:none!important}}
+/* ===== Simulateur Elium ===== */
+.es-top,.bs-top{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:10px 0}
+.es-top .es-f,.bs-top .es-f{min-width:260px}
+.es-f label{display:block;font-size:12.5px;color:var(--muted)}
+.es-f input,.es-f select{width:100%;font:inherit;font-size:14.5px;padding:6px 8px;border:1px solid #b9bfca;border-radius:4px;background:#fff;color:var(--ink)}
+.es-f input:disabled{background:#eee;color:#777}
+.es-enonce{background:#fffbea;border:1px solid #f0dc8a;border-radius:10px;padding:10px 14px;margin:8px 0 12px;font-size:14.5px}
+.es-win{border:1px solid #8b93a5;border-radius:8px;overflow:hidden;background:#dcdee2;box-shadow:0 8px 24px rgba(20,30,60,.12)}
+.es-title{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:linear-gradient(#fdfdfd,#e9eaec);font-size:12px;padding:5px 10px;color:#333;border-bottom:1px solid #bbb}
+.es-bar{display:flex;flex-wrap:wrap;gap:3px;padding:7px;background:#3a3a3a}
+.es-bar button{background:#b32020;color:#fff;border:0;border-radius:3px;font-size:12px;padding:7px 9px;line-height:1.15;position:relative}
+.es-bar button:disabled{background:#6a6a6a;color:#bbb;opacity:1}
+.es-bar button.on{background:#ff3b3b;box-shadow:0 0 0 2px #fff inset}
+.es-bar button.done::after{content:"✔";position:absolute;top:-6px;right:-4px;background:#1d9a52;color:#fff;border-radius:99px;font-size:10px;width:15px;height:15px;display:grid;place-items:center}
+.es-body{background:#fff;margin:8px;border-radius:4px;padding:12px 14px;min-height:220px;font-size:14.5px}
+.es-h{display:flex;justify-content:space-between;align-items:center}
+.es-h h4{margin:0;color:#c21f1f;font-size:17px}
+.es-q{border-radius:99px;width:26px;height:26px;padding:0;background:#c21f1f;color:#fff;border:0;font-weight:700}
+.es-help{background:#f4effb;border-left:3px solid var(--violet);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0;font-size:14px}
+.es-screen{margin-top:10px}
+.es-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px 16px;margin:8px 0}
+.es-r{display:block;font-size:14.5px;padding:3px 0;color:var(--ink)!important}
+.es-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:2px solid #c21f1f;margin-bottom:8px}
+.es-tabs button{border:1px solid #ccc;border-bottom:0;border-radius:6px 6px 0 0;background:#eee;font-size:13px;padding:6px 11px;margin-right:2px}
+.es-tabs button.on{background:#c21f1f;color:#fff;border-color:#c21f1f}
+.es-tabbody{min-height:110px}
+.es-types{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}
+.es-types button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px;border:2px solid #ddd;border-radius:8px;background:#fff}
+.es-types button.on{border-color:#c21f1f;background:#fff1f1}
+.es-types span{font-size:13px;font-weight:650}
+.es-modal{border:1px solid #bbb;border-radius:8px;background:#f7f8fa;padding:10px 12px;margin-top:10px}
+.es-t{font-size:13.5px}.es-t th,.es-t td{padding:5px 7px}.es-t input{width:70px;padding:3px 5px;font-size:14px;border:1px solid #c5cad3;border-radius:4px}
+.es-plus{margin-top:6px}
+.es-sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:10px 0}
+.es-sum div{background:#f3f4f7;border-radius:6px;padding:6px 10px}.es-sum span{display:block;font-size:11.5px;color:var(--muted)}.es-sum b{font-size:16px}
+td.es-good{background:#e3f5ea}td.es-warn{background:#fff3dd}td.es-bad,.es-bad{background:#fbe0e0;color:#b02a2a;font-weight:700}
+.es-lv{border:1px solid #e2e5ea;border-radius:8px;padding:8px 10px;margin:8px 0}
+.es-dis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;margin-top:6px}
+.es-di{display:flex;align-items:center;gap:6px;font-size:13px;background:#fafbfc;border-radius:6px;padding:4px 6px}
+.es-di span{flex:1}.es-di input{width:56px;padding:3px 5px;border:1px solid #c5cad3;border-radius:4px;font-size:13.5px}
+.es-di i{font-style:normal;font-size:12px;min-width:52px;text-align:right;border-radius:4px;padding:1px 3px}
+i.es-good{background:#e3f5ea;color:#14753d}
+.es-chk{background:#1d9a52;color:#fff;border-radius:99px;padding:0 6px}.es-x{background:#d43f3f;color:#fff;border-radius:99px;padding:0 6px}
+.es-msg{margin-top:10px}
+.es-err{background:#fdeeee;border:1px solid #f1b9b9;border-radius:8px;padding:8px 12px}
+.es-err ul{margin:4px 0}.es-hint{display:block;color:var(--violet);font-size:13.5px}
+.es-okm{background:#eef8f2;border:1px solid #bfe6cf;border-radius:8px;padding:8px 12px}
+.es-act{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.es-valid{background:#c21f1f!important;color:#fff!important;border-color:#c21f1f!important;font-weight:700}
+.es-status{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#111;color:#fff;font-size:12px;padding:5px 10px}
+.es-small{font-size:12.5px;color:var(--muted)}
+.es-warnt{color:#a65f00}
+.es-svg{width:100%;max-width:680px;display:block;margin:auto}
+/* ===== Tableur bilan ===== */
+.bs-mode{margin:0}
+.bs-sheet{border:1px solid #b7c4b9;border-radius:6px;overflow:hidden;background:#fff;margin:10px 0}
+.bs-fx{display:flex;align-items:stretch;border-bottom:1px solid #cfd6d0;background:#f6f8f6;font-size:13.5px}
+.bs-fx span{padding:6px 10px;font-style:italic;font-weight:700;color:#217346;border-right:1px solid #cfd6d0}
+.bs-fxv{padding:6px 10px;font-family:Consolas,ui-monospace,monospace;min-height:30px}
+.bs-t{font-size:13px;margin:0;border-collapse:collapse}
+.bs-t th{background:#e9efe9;color:#2b3a2e;font-size:12px;position:sticky;top:0}
+.bs-t td,.bs-t th{padding:3px 5px;border:1px solid #dde3de;white-space:nowrap}
+.bs-e{width:62px;font:inherit;font-size:13px;border:0;background:transparent;padding:3px 2px;color:var(--ink)}
+.bs-e:focus,.bs-in:focus{outline:2px solid #217346;background:#fff}
+.bs-name{width:170px}.bs-gname{width:220px;font-weight:700}.bs-ks{width:52px;background:#fffbe6;border:1px solid #eadb9b;border-radius:3px;text-align:right}
+select.bs-e{width:auto}
+.bs-c{cursor:pointer;background:#fafcfa;font-variant-numeric:tabular-nums}
+.bs-in{width:78px;font:inherit;font-size:13px;text-align:right;border:1px solid #e0c96a;background:#fffbe6;border-radius:3px;padding:3px 4px}
+select.bs-in{width:auto;text-align:left}
+.bs-in.good{background:#dcf3e5;border-color:#1d9a52}.bs-in.bad{background:#fbe0e0;border-color:#d43f3f}
+.bs-g td{background:#217346;color:#fff}.bs-g .bs-gname{color:#fff}.bs-g .bs-gname:focus{color:var(--ink)}
+.bs-add,.bs-addg{font-size:12px;padding:2px 8px;margin-left:8px}
+.bs-g .bs-add{background:#fff;border-color:#fff}
+.bs-addg{margin:6px}
+.bs-tot td{background:#f1f5f1;font-weight:650}
+.bs-x{border:0;background:none;color:#b02a2a;padding:2px 6px}
+.bs-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:12px 0}
+.bs-small td{font-size:14px;white-space:normal}.bs-strong td{font-weight:700;background:#f6f8f6}
+.bs-ph{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fff}
+.bs-bar{display:flex;align-items:center;gap:8px;margin:6px 0}.bs-bar span{width:24px;font-weight:700}
+.bs-bar i{display:block;height:16px;background:#2f6fd6;border-radius:4px;min-width:2px}.bs-bar em{font-style:normal;font-size:13px}
+.bs-score{margin-top:8px;font-size:15px}
 </style></head><body><nav><div class="in"><a class="brand" href="index.html">Dimensionnement CFO</a><a href="01-slt.html">1 · SLT</a><a href="02-bilan.html" class="cur">2 · Bilan</a><a href="03-cables.html">3 · Câbles</a><a href="04-chute-tension.html">4 · ΔU</a><a href="05-icc-disjoncteurs.html">5 · Icc & disj.</a><a href="06-collectif-irve.html">6 · Collectif & IRVE</a><a href="07-elium.html">7 · Elium</a><a href="08-caneco.html">8 · Canéco</a><a href="09-interro-blanche.html">Interro blanche</a><a href="formulaire.html">Formulaire</a><a href="../../index.html" style="margin-left:auto">⌂ Tous les cours</a></div></nav><main>
 <div class="kicker">Chapitre 2</div><h1>Le bilan de puissance</h1>
 <div class="essentiel"><b class="t">L’essentiel</b><ul>
@@ -167,13 +249,10 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
 <table><tr><th>Circuits sur le tableau</th><th>ks</th></tr><tr><td>2 à 3</td><td>0,9</td></tr><tr><td>4 à 5</td><td>0,8</td></tr><tr><td>6 à 9</td><td>0,7</td></tr><tr><td>10 et plus</td><td>0,6</td></tr></table>
 <table><tr><th>Usage</th><th>ks</th></tr><tr><td>Éclairage, chauffage, ascenseur</td><td>1</td></tr><tr><td>Prises de courant</td><td>0,1 à 0,2</td></tr><tr><td>Moteurs (ku)</td><td>0,75 à 1</td></tr></table></div>
 <div class="box violet"><b class="t">Version guide UTE C 15-105</b>IB = P × a × b × c × d × e : a = 1/(η cos φ), b = ku, c = ks, d = extension (≥ 1 ; 1,2 en industrie), e = conversion kW → A (≈ 1,5 en 400 V tri, ≈ 4,35 en 230 V mono).</div>
-<h2 id="outil"><span class="n">3</span>Tableau de bilan interactif (pré-rempli avec ton TD convoyeurs)</h2>
-<p>Une ligne par récepteur, comme demandé dans la grille. Modifie, ajoute ou supprime des lignes : P, Q, S, I, phases et source se recalculent.</p>
-<div class="calc" data-calc="bilan"><div class="scroll"><table><thead><tr><th>Récepteur</th><th>Pn (kW)</th><th>η</th><th>cos φ</th><th>ku</th><th>Nb</th><th>Phase</th><th class="r">P (kW)</th><th class="r">Q (kvar)</th><th class="r">S (kVA)</th><th class="r">I (A)</th><th></th></tr></thead><tbody><tr><td><input value="M1 15 kW"></td><td><input data-c="pn" value="15"></td><td><input data-c="eta" value="0.94"></td><td><input data-c="cos" value="0.88"></td><td><input data-c="ku" value="1"></td><td><input data-c="nb" value="5"></td><td><select data-c="ph"><option value="tri" selected>Tri</option><option value="0">Mono L1</option><option value="1">Mono L2</option><option value="2">Mono L3</option></select></td><td class="r" data-c="p"></td><td class="r" data-c="q"></td><td class="r" data-c="s"></td><td class="r" data-c="i"></td><td><button data-del title="Supprimer">✕</button></td></tr><tr><td><input value="M2 75 kW"></td><td><input data-c="pn" value="75"></td><td><input data-c="eta" value="0.91"></td><td><input data-c="cos" value="0.88"></td><td><input data-c="ku" value="1"></td><td><input data-c="nb" value="5"></td><td><select data-c="ph"><option value="tri" selected>Tri</option><option value="0">Mono L1</option><option value="1">Mono L2</option><option value="2">Mono L3</option></select></td><td class="r" data-c="p"></td><td class="r" data-c="q"></td><td class="r" data-c="s"></td><td class="r" data-c="i"></td><td><button data-del title="Supprimer">✕</button></td></tr><tr><td><input value="M3 mono 1,5 kW"></td><td><input data-c="pn" value="1.5"></td><td><input data-c="eta" value="0.89"></td><td><input data-c="cos" value="0.88"></td><td><input data-c="ku" value="1"></td><td><input data-c="nb" value="2"></td><td><select data-c="ph"><option value="tri">Tri</option><option value="0" selected>Mono L1</option><option value="1">Mono L2</option><option value="2">Mono L3</option></select></td><td class="r" data-c="p"></td><td class="r" data-c="q"></td><td class="r" data-c="s"></td><td class="r" data-c="i"></td><td><button data-del title="Supprimer">✕</button></td></tr><tr><td><input value="M3 mono 1,5 kW"></td><td><input data-c="pn" value="1.5"></td><td><input data-c="eta" value="0.89"></td><td><input data-c="cos" value="0.88"></td><td><input data-c="ku" value="1"></td><td><input data-c="nb" value="2"></td><td><select data-c="ph"><option value="tri">Tri</option><option value="0">Mono L1</option><option value="1" selected>Mono L2</option><option value="2">Mono L3</option></select></td><td class="r" data-c="p"></td><td class="r" data-c="q"></td><td class="r" data-c="s"></td><td class="r" data-c="i"></td><td><button data-del title="Supprimer">✕</button></td></tr><tr><td><input value="M3 mono 1,5 kW"></td><td><input data-c="pn" value="1.5"></td><td><input data-c="eta" value="0.89"></td><td><input data-c="cos" value="0.88"></td><td><input data-c="ku" value="1"></td><td><input data-c="nb" value="1"></td><td><select data-c="ph"><option value="tri">Tri</option><option value="0">Mono L1</option><option value="1">Mono L2</option><option value="2" selected>Mono L3</option></select></td><td class="r" data-c="p"></td><td class="r" data-c="q"></td><td class="r" data-c="s"></td><td class="r" data-c="i"></td><td><button data-del title="Supprimer">✕</button></td></tr><tr><td><input value="Éclairage LED 7 × 10 W"></td><td><input data-c="pn" value="0.07"></td><td><input data-c="eta" value="1"></td><td><input data-c="cos" value="1"></td><td><input data-c="ku" value="1"></td><td><input data-c="nb" value="1"></td><td><select data-c="ph"><option value="tri">Tri</option><option value="0">Mono L1</option><option value="1">Mono L2</option><option value="2" selected>Mono L3</option></select></td><td class="r" data-c="p"></td><td class="r" data-c="q"></td><td class="r" data-c="s"></td><td class="r" data-c="i"></td><td><button data-del title="Supprimer">✕</button></td></tr></tbody></table></div>
-<button data-addrow>+ Ajouter une ligne</button>
-<div class="in" style="margin-top:10px"><div><label>ks global</label><input data-k="ks" value="1"></div><div><label>Réserve (× 1,2 = 20 %)</label><input data-k="res" value="1.2"></div></div>
-<div class="out"></div><div class="note"></div></div>
-<div class="box orange"><b class="t">Lecture du TD convoyeurs</b>Un convoyeur = M1 (15 kW) + M2 (75 kW) + M3 mono (1,5 kW), 5 convoyeurs en simultané (ks = 1). On trouve ≈ 568 kVA pour les moteurs, ≈ 682 kVA avec 20 % de réserve → transformateur normalisé <b>800 kVA</b>. Les 5 moteurs mono se répartissent 2 / 2 / 1 : l’éclairage et les prises mono servent à rééquilibrer.</div>
+<h2 id="outil"><span class="n">3</span>Tableur de bilan de puissance</h2>
+<p>Comme ton tableau Excel : une ligne par récepteur, un bloc par tableau. <b>Calcul auto</b> pour comprendre, <b>Exercice</b> pour t’entraîner : les cases calculées deviennent jaunes, tu les remplis, puis « Vérifier » les colore en vert ou rouge. Clique une case pour voir sa formule dans la barre « fx ». Scénarios tirés de tes sujets : TD convoyeurs, T2, T3, services généraux de Chilly.</p>
+<div id="bsim"></div>
+<div class="box orange"><b class="t">Ce que regarde la grille (15 points)</b>Toutes les grandeurs (I, P, Q, S) · coefficients justes (ku, ks, cos φ) · foisonnement et réserve · phases équilibrées. Le tableur coche exactement ces points.</div>
 <h2 id="ex"><span class="n">4</span>Exercices générés</h2><div class="gen" data-gen="moteur"></div><div class="gen" data-gen="moteur"></div>
 <h2 id="qcm"><span class="n">5</span>QCM</h2><div data-qcm="bilan"></div>
 <h2 id="videos"><span class="n">6</span>Vidéos</h2><div class="vids">
@@ -605,4 +684,205 @@ document.addEventListener('DOMContentLoaded', () => {
   $$('[data-gen]').forEach(g => { if (!g.closest('#zone')) mountGen(g); });
   initProgress();
 });
+
+/* ===================== Tableur de bilan de puissance (entraînement) ===================== */
+(function () {
+  const root = document.getElementById('bsim'); if (!root) return;
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const TRANSFOS = [100, 160, 250, 400, 630, 800, 1000, 1250, 1600, 2000];
+  const PH = { tri: 'Tri', L1: 'L1', L2: 'L2', L3: 'L3' };
+  const R = (n, q, pn, eta, cos, ku, ks, ph) => ({ n, q, pn, eta, cos, ku, ks, ph });
+  const ksRule = n => n <= 1 ? 1 : n <= 3 ? 0.9 : n <= 5 ? 0.8 : n <= 9 ? 0.7 : 0.6;
+
+  const SCEN = {
+    convoyeurs: {
+      name: 'TD convoyeurs (TGBT, 5 convoyeurs)', res: 1.2, ksG: 1, mono: false,
+      stmt: '5 convoyeurs en simultané (ks = 1 entre eux) : M1 15 kW tri (η 0,94, cos φ 0,88), M2 75 kW tri (η 0,91), M3 1,5 kW mono (η 0,89). Zone : 7 LED 10 W, 2 coffrets PC (chacun 1 tétra + 2 tri + 4 mono 16 A), armoire : 2 PC mono + éclairage. <b>Réserve 20 %</b>, déséquilibre toléré 5 %. Les coffrets PC sont traduits en puissance (16 A mono = 3,68 kVA, 16 A tri = 11,08 kVA) avec ks prises 0,1 : c’est une hypothèse à adapter à ton corrigé.',
+      groups: [
+        { name: 'Convoyeurs', ks: 1, rows: [R('Moteur M1', 5, 15, 0.94, 0.88, 1, 1, 'tri'), R('Moteur M2', 5, 75, 0.91, 0.88, 1, 1, 'tri'), R('Moteur M3', 2, 1.5, 0.89, 0.88, 1, 1, 'L1'), R('Moteur M3', 2, 1.5, 0.89, 0.88, 1, 1, 'L1'), R('Moteur M3', 1, 1.5, 0.89, 0.88, 1, 1, 'L1')] },
+        { name: 'Zone de travail', ks: 1, rows: [R('Éclairage LED 10 W', 7, 0.01, 1, 1, 1, 1, 'L1'), R('PC tri 16 A (tétra + tri)', 6, 11.08, 1, 1, 1, 0.1, 'tri'), R('PC mono 16 A', 4, 3.68, 1, 1, 1, 0.1, 'L1'), R('PC mono 16 A', 4, 3.68, 1, 1, 1, 0.1, 'L1')] },
+        { name: 'Armoire (maintenance)', ks: 1, rows: [R('PC mono maintenance', 2, 3.68, 1, 1, 1, 0.1, 'L1'), R('Éclairage armoire', 1, 0.02, 1, 1, 1, 1, 'L1')] }
+      ]
+    },
+    t2: {
+      name: 'Chilly : logement T2 (doit tenir dans 6 kVA)', res: 1, ksG: 1, mono: true, target: 6,
+      stmt: 'Bilan d’un T2 du projet Chilly-Mazarin, avec les ku et ks donnés par le sujet. Logement monophasé, η = cos φ = 1. Question : le bilan confirme-t-il la puissance normalisée de <b>6 kVA</b> ?',
+      groups: [{ name: 'Logement T2', ks: 1, rows: [['Prises', 17, 0.2, 1, 0.1], ['Lave-linge', 1, 0.15, 0.75, 0.6], ['Lave-vaisselle', 1, 0.1, 0.75, 0.6], ['Four', 1, 0.2, 0.8, 0.6], ['Chauffage', 1, 2.5, 1, 0.6], ['Ballon ECS', 1, 1.5, 1, 0.6], ['Plaque chauffante', 1, 2, 0.75, 0.6], ['Éclairage', 10, 0.04, 1, 1], ['Sèche-linge', 1, 1.5, 0.75, 0.6], ['Hotte', 1, 0.09, 0.75, 0.6], ['Réfrigérateur', 1, 0.25, 0.75, 0.6], ['Interphone', 1, 0.012, 0.8, 0.6], ['Volets roulants', 4, 0.15, 0.8, 0.6]].map(([n, q, p, ku, ks]) => R(n, q, p, 1, 1, ku, ks, 'L1')) }]
+    },
+    t3: {
+      name: 'Chilly : logement T3 (doit tenir dans 9 kVA)', res: 1, ksG: 1, mono: true, target: 9,
+      stmt: 'Bilan d’un T3 du projet Chilly-Mazarin. Logement monophasé, η = cos φ = 1. Question : le bilan confirme-t-il <b>9 kVA</b> ?',
+      groups: [{ name: 'Logement T3', ks: 1, rows: [['Prises', 24, 0.2, 1, 0.1], ['Lave-linge', 1, 0.15, 0.75, 0.6], ['Lave-vaisselle', 1, 0.1, 0.75, 0.6], ['Four', 1, 0.2, 0.8, 0.6], ['Chauffage', 1, 5, 1, 0.6], ['Ballon ECS', 1, 1.5, 1, 0.6], ['Plaque chauffante', 1, 2, 0.75, 0.6], ['Éclairage', 14, 0.04, 1, 1], ['Sèche-linge', 1, 1.5, 0.75, 0.6], ['Hotte', 1, 0.09, 0.75, 0.6], ['Réfrigérateur', 1, 0.25, 0.75, 0.6], ['Interphone', 1, 0.012, 0.8, 0.6], ['Volets roulants', 7, 0.15, 0.8, 0.6]].map(([n, q, p, ku, ks]) => R(n, q, p, 1, 1, ku, ks, 'L1')) }]
+    },
+    sg: {
+      name: 'Chilly : services généraux bâtiment A', res: 1.05, ksG: 1, mono: false,
+      stmt: 'Services généraux du bâtiment A. Éclairage 7 W/m² (113 m² communs, 12 m² hall), prises 3 680 W × 10 (ku 0,5, ks 0,1). <b>Coefficient de sécurité 5 %</b>. Objectif : choisir le compteur SG et équilibrer les phases (l’ascenseur est en tri).',
+      groups: [{ name: 'SG bâtiment A', ks: 1, rows: [R('Ascenseur', 1, 7, 1, 1, 1, 1, 'tri'), R('Extracteur VMC', 1, 1, 1, 1, 1, 1, 'L1'), R('Éclairage commun (113 m²)', 1, 0.791, 1, 1, 1, 1, 'L1'), R('Éclairage hall (12 m²)', 1, 0.084, 1, 1, 1, 1, 'L1'), R('Prises 3 680 W', 10, 3.68, 1, 1, 0.5, 0.1, 'L1'), R('Contrôle d’accès', 2, 0.6, 1, 1, 1, 1, 'L1'), R('Locaux vélo', 1, 0.3, 1, 1, 1, 0.7, 'L1'), R('Alarme technique', 1, 0.2, 1, 1, 1, 1, 'L1')] }]
+    },
+    ss: {
+      name: 'Chilly : services généraux sous-sols (avec Q)', res: 1.05, ksG: 1, mono: false,
+      stmt: 'Services généraux des sous-sols : ici les cos φ ne valent pas tous 1, il faut sommer <b>P et Q séparément</b>. Éclairage 8 W/m² sur 948 m². Coefficient de sécurité 5 %. L’IRVE (41 places) se traite à part avec la Pirve (chapitre 6).',
+      groups: [{ name: 'SG sous-sols', ks: 1, rows: [R('Pompe de relevage EP', 1, 1.2, 1, 0.8, 1, 1, 'tri'), R('Séparateur hydrocarbure', 1, 1.2, 1, 0.8, 1, 1, 'tri'), R('Désenfumage parking', 1, 7, 1, 0.8, 1, 1, 'tri'), R('Éclairage (948 m² × 8 W)', 1, 7.584, 1, 1, 1, 1, 'L1'), R('Porte de parking', 1, 2.4, 1, 0.8, 1, 1, 'L1'), R('Prises de courant', 10, 0.4, 1, 1, 1, 0.2, 'L1'), R('Contrôle d’accès', 2, 0.6, 1, 1, 1, 1, 'L1'), R('Locaux vélo', 1, 0.3, 1, 1, 1, 0.7, 'L1'), R('Alarme technique', 1, 0.2, 1, 1, 1, 1, 'L1')] }]
+    },
+    libre: { name: 'Tableau vierge', res: 1.2, ksG: 1, mono: false, stmt: 'Tableau vide : saisis ton propre bilan.', groups: [{ name: 'Tableau 1', ks: 1, rows: [R('', 1, '', 1, 1, 1, 1, 'tri')] }] }
+  };
+  function genRandom() {
+    const motors = [4, 5.5, 7.5, 11, 15, 18.5, 22, 30], g1 = [], g2 = [], nm = 3 + Math.floor(Math.random() * 4);
+    for (let i = 0; i < nm; i++) g1.push(R('Moteur ' + (i + 1), 1 + Math.floor(Math.random() * 2), pick(motors), rnd(0.86, 0.94, 0.01), rnd(0.78, 0.88, 0.01), pick([0.75, 0.8, 1]), 1, 'tri'));
+    const nmono = 2 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < nmono; i++) g2.push(R(pick(['Éclairage atelier', 'Éclairage bureaux', 'Chauffe-eau', 'Petit moteur mono', 'Climatiseur']), 1 + Math.floor(Math.random() * 3), pick([0.5, 0.8, 1.2, 1.5, 2]), 1, pick([1, 0.9, 0.85]), 1, 1, 'L1'));
+    g2.push(R('Prises 16 A mono', 6 + Math.floor(Math.random() * 6), 3.68, 1, 1, 1, 0.15, 'L1'));
+    return { name: 'Atelier aléatoire', res: 1.2, ksG: 1, mono: false, random: true, stmt: `Atelier : ${nm} départs moteurs triphasés (ks du tableau selon le nombre de circuits), bureaux et prises en monophasé. <b>Réserve 20 %</b>. Équilibre les phases à 5 % près et choisis la source.`, groups: [{ name: 'Tableau atelier', ks: ksRule(nm), rows: g1 }, { name: 'Tableau bureaux', ks: ksRule(g2.length), rows: g2 }] };
+  }
+
+  /* ---------- État ---------- */
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const fresh = (id, sc) => ({ id, sc: clone(sc), mode: 'auto', ans: {}, checked: false, best: {} });
+  let S = store.get('bsim', null);
+  if (!S || !S.sc) S = fresh('convoyeurs', SCEN.convoyeurs);
+  const save = () => store.set('bsim', S);
+
+  /* ---------- Calculs ---------- */
+  function rowCalc(r, mono) {
+    const q = num(r.q) || 0, pn = num(r.pn) || 0, eta = num(r.eta) || 1, cos = Math.min(1, num(r.cos) || 1), ku = num(r.ku) || 0, ks = num(r.ks) || 0;
+    const pabs = q * pn / eta, p = pabs * ku * ks, qq = p * Math.tan(Math.acos(cos)), s = Math.hypot(p, qq), tri = !mono && r.ph === 'tri';
+    return { pabs, p, q: qq, s, i: tri ? s * 1000 / (SQ3 * 400) : s * 1000 / 230, tri };
+  }
+  function all() {
+    const sc = S.sc, phases = [0, 0, 0];
+    const groups = sc.groups.map(g => {
+      const rows = g.rows.map(r => rowCalc(r, sc.mono)); let P = 0, Q = 0;
+      rows.forEach((c, k) => { P += c.p; Q += c.q; const r = g.rows[k]; if (sc.mono) return; if (c.tri) phases.forEach((_, j) => phases[j] += c.i); else phases[{ L1: 0, L2: 1, L3: 2 }[r.ph] ?? 0] += c.i; });
+      const ks = num(g.ks) || 0, Pg = P * ks, Qg = Q * ks, Sg = Math.hypot(Pg, Qg);
+      return { rows, P, Q, ks, Pg, Qg, Sg, Ig: sc.mono ? Sg * 1000 / 230 : Sg * 1000 / (SQ3 * 400) };
+    });
+    const P = groups.reduce((a, g) => a + g.Pg, 0), Q = groups.reduce((a, g) => a + g.Qg, 0), k = (num(sc.ksG) || 0) * (num(sc.res) || 1);
+    const Pt = P * k, Qt = Q * k, St = Math.hypot(Pt, Qt), It = sc.mono ? St * 1000 / 230 : St * 1000 / (SQ3 * 400);
+    const mx = Math.max(...phases), mn = Math.min(...phases), des = mx > 0 ? 100 * (mx - mn) / mx : 0;
+    return { groups, P, Q, Pt, Qt, St, It, cos: St ? Pt / St : 1, phases, des };
+  }
+  function source(St) {
+    if (S.sc.mono) return S.sc.target ? (St <= S.sc.target ? `≤ ${S.sc.target} kVA : confirmé` : `> ${S.sc.target} kVA : non confirmé`) : '';
+    if (St <= 36) return 'BT puissance limitée (≤ 36 kVA)';
+    if (St <= 250) return 'BT puissance surveillée (36–250 kVA)';
+    return 'HTA + transformateur ' + (TRANSFOS.find(t => t >= St) || '> 2000') + ' kVA';
+  }
+  const srcOptions = () => S.sc.mono ? [`≤ ${S.sc.target} kVA : confirmé`, `> ${S.sc.target} kVA : non confirmé`] : ['BT puissance limitée (≤ 36 kVA)', 'BT puissance surveillée (36–250 kVA)', ...TRANSFOS.filter(t => t >= 250).map(t => 'HTA + transformateur ' + t + ' kVA')];
+
+  /* ---------- Formules affichées dans la barre ---------- */
+  function formula(id) {
+    const A = all(), [kind, gi, ri] = id.split(':'), g = S.sc.groups[+gi], G = A.groups[+gi];
+    const r = g && ri !== undefined ? g.rows[+ri] : null, c = G && ri !== undefined ? G.rows[+ri] : null;
+    switch (kind) {
+      case 'pabs': return `Pabs = Qté × Pn / η = ${f(num(r.q))} × ${f(num(r.pn), 3)} / ${f(num(r.eta))} = ${f(c.pabs, 3)} kW`;
+      case 'p': return `P = Pabs × ku × ks = ${f(c.pabs, 3)} × ${f(num(r.ku))} × ${f(num(r.ks))} = ${f(c.p, 3)} kW`;
+      case 'q': return `Q = P × tan φ = ${f(c.p, 3)} × tan(acos ${f(num(r.cos))}) = ${f(c.q, 3)} kvar`;
+      case 's': return `S = √(P² + Q²) = √(${f(c.p, 3)}² + ${f(c.q, 3)}²) = ${f(c.s, 3)} kVA`;
+      case 'i': return c.tri ? `I = S / (√3 × 400) = ${f(c.s * 1000, 0)} / 692,8 = ${f(c.i, 1)} A` : `I = S / 230 = ${f(c.s * 1000, 0)} / 230 = ${f(c.i, 1)} A`;
+      case 'gp': return `P tableau = ΣP × ks = ${f(G.P, 3)} × ${f(G.ks)} = ${f(G.Pg, 3)} kW`;
+      case 'gq': return `Q tableau = ΣQ × ks = ${f(G.Q, 3)} × ${f(G.ks)} = ${f(G.Qg, 3)} kvar`;
+      case 'gs': return `S tableau = √(P² + Q²) = ${f(G.Sg, 3)} kVA`;
+      case 'gks': return `ks selon le nombre de circuits : 2–3 → 0,9 · 4–5 → 0,8 · 6–9 → 0,7 · ≥ 10 → 0,6 (ici ${g.rows.length} circuit(s) ; l’énoncé peut imposer une autre valeur)`;
+      case 'tst': return `S total = √(ΣP² + ΣQ²) × ks général × réserve = √(${f(A.P, 2)}² + ${f(A.Q, 2)}²) × ${f(num(S.sc.ksG))} × ${f(num(S.sc.res))} = ${f(A.St, 2)} kVA`;
+      case 'tit': return S.sc.mono ? `I = S / 230 = ${f(A.It, 1)} A` : `I = S / (√3 × 400) = ${f(A.St * 1000, 0)} / 692,8 = ${f(A.It, 1)} A`;
+      case 'src': return S.sc.mono ? 'Compare S total à la puissance normalisée.' : '≤ 36 kVA : puissance limitée · 36–250 kVA : puissance surveillée · > 250 kVA : HTA, transformateur normalisé juste au-dessus (250, 400, 630, 800, 1 000…).';
+      default: return '';
+    }
+  }
+  function expected(id) {
+    const A = all(), [kind, gi, ri] = id.split(':'), G = A.groups[+gi], c = G && ri !== undefined ? G.rows[+ri] : null;
+    return { pabs: c?.pabs, p: c?.p, q: c?.q, s: c?.s, i: c?.i, gp: G?.Pg, gq: G?.Qg, gs: G?.Sg, gks: S.sc.random ? ksRule(S.sc.groups[+gi]?.rows.length) : null, tst: A.St, tit: A.It }[kind];
+  }
+
+  /* ---------- Rendu ---------- */
+  const exo = () => S.mode === 'exo';
+  function cell(id, val, d = 2) {
+    if (!exo()) return `<td class="r bs-c" data-f="${id}">${f(val, d)}</td>`;
+    const v = S.ans[id] ?? '', ev = expected(id), st = S.checked && v !== '' ? (checkVal(num(v), ev, 0.02) ? 'good' : 'bad') : S.checked ? 'bad' : '';
+    return `<td class="r bs-c"><input class="bs-in ${st}" data-a="${id}" value="${esc(v)}" inputmode="decimal" data-f="${id}"></td>`;
+  }
+  const ein = (path, v, cls = '') => `<input class="bs-e ${cls}" data-p="${path}" value="${esc(v)}">`;
+  function render() {
+    const sc = S.sc, A = all(), mono = sc.mono;
+    const head = `<tr><th>Désignation</th><th>Qté</th><th>Pn (kW)</th><th>η</th><th>cos φ</th><th>ku</th><th>ks</th>${mono ? '' : '<th>Phase</th>'}<th class="r">Pabs (kW)</th><th class="r">P (kW)</th><th class="r">Q (kvar)</th><th class="r">S (kVA)</th><th class="r">I (A)</th><th></th></tr>`;
+    const body = sc.groups.map((g, gi) => {
+      const G = A.groups[gi];
+      const rows = g.rows.map((r, ri) => { const c = G.rows[ri], id = `:${gi}:${ri}`; return `<tr>${['n', 'q', 'pn', 'eta', 'cos', 'ku', 'ks'].map(k => `<td>${ein(`${gi}.${ri}.${k}`, r[k], k === 'n' ? 'bs-name' : '')}</td>`).join('')}${mono ? '' : `<td><select class="bs-e" data-p="${gi}.${ri}.ph">${Object.entries(PH).map(([k, t]) => `<option value="${k}"${r.ph === k ? ' selected' : ''}>${t}</option>`).join('')}</select></td>`}${cell('pabs' + id, c.pabs, 3)}${cell('p' + id, c.p, 3)}${cell('q' + id, c.q, 3)}${cell('s' + id, c.s, 3)}${cell('i' + id, c.i, 1)}<td><button class="bs-x" data-del="${gi}.${ri}" title="Supprimer la ligne">✕</button></td></tr>`; }).join('');
+      const cols = mono ? 7 : 8, ksCell = exo() && S.sc.random ? cell('gks:' + gi, G.ks, 2) : `<td class="r">${ein(`${gi}.ks`, g.ks, 'bs-ks')}</td>`;
+      return `<tr class="bs-g"><td colspan="${cols + 6}">${ein(`${gi}.name`, g.name, 'bs-gname')}<button class="bs-add" data-add="${gi}">+ ligne</button></td></tr>${rows}
+      <tr class="bs-tot"><td colspan="${cols}" class="r">ΣP = ${f(G.P, 3)} kW · ΣQ = ${f(G.Q, 3)} kvar · ks du tableau →</td>${ksCell}${cell('gp:' + gi, G.Pg, 3)}${cell('gq:' + gi, G.Qg, 3)}${cell('gs:' + gi, G.Sg, 3)}<td class="r">${f(G.Ig, 1)}</td><td></td></tr>`;
+    }).join('');
+    const srcCell = exo() ? `<select class="bs-in ${S.checked ? (S.ans.src === source(A.St) ? 'good' : 'bad') : ''}" data-a="src" data-f="src"><option value="">— choisir —</option>${srcOptions().map(o => `<option${S.ans.src === o ? ' selected' : ''}>${o}</option>`).join('')}</select>` : `<b>${source(A.St)}</b>`;
+    const ph = A.phases, mx = Math.max(...ph, 1);
+    root.innerHTML = `<div class="bs-top"><div class="es-f"><label>Scénario</label><select data-scen>${Object.entries(SCEN).map(([k, v]) => `<option value="${k}"${S.id === k ? ' selected' : ''}>${v.name}</option>`).join('')}<option value="random"${S.id === 'random' ? ' selected' : ''}>Atelier aléatoire (nouvel exercice)</option></select></div>
+      <div class="seg bs-mode"><button data-mode="auto" class="${S.mode === 'auto' ? 'on' : ''}">Calcul auto (comme Excel)</button><button data-mode="exo" class="${S.mode === 'exo' ? 'on' : ''}">Exercice : je remplis</button></div>
+      <button data-act="reset">Réinitialiser</button><button data-act="csv">Exporter pour Excel (.csv)</button></div>
+      <div class="es-enonce"><b>Énoncé</b><div>${sc.stmt}</div></div>
+      <div class="bs-sheet"><div class="bs-fx"><span>fx</span><div class="bs-fxv">${exo() ? 'Mode exercice : clique une case jaune pour voir la formule à appliquer (sans le résultat), remplis, puis « Vérifier ».' : 'Clique une case calculée pour voir sa formule avec les valeurs.'}</div></div>
+      <div class="scroll"><table class="bs-t"><thead>${head}</thead><tbody>${body}</tbody></table></div>
+      <button class="bs-addg" data-act="addg">+ Ajouter un tableau</button></div>
+      <div class="bs-res"><div class="bs-totbox"><table class="bs-t bs-small"><tr><td>ΣP des tableaux</td><td class="r">${f(A.P, 2)} kW</td></tr><tr><td>ΣQ des tableaux</td><td class="r">${f(A.Q, 2)} kvar</td></tr><tr><td>ks général</td><td class="r">${ein('ksG', sc.ksG, 'bs-ks')}</td></tr><tr><td>Réserve / coef. de sécurité (× …)</td><td class="r">${ein('res', sc.res, 'bs-ks')}</td></tr>
+      <tr class="bs-strong"><td>S total (kVA)</td>${cell('tst', A.St, 2)}</tr><tr class="bs-strong"><td>Courant total (A)</td>${cell('tit', A.It, 1)}</tr><tr><td>cos φ global</td><td class="r">${f(A.cos, 3)}</td></tr><tr class="bs-strong"><td>${mono ? 'Conclusion' : 'Source'}</td><td class="r">${srcCell}</td></tr></table></div>
+      ${mono ? '' : `<div class="bs-ph"><b>Équilibrage des phases</b>${['L1', 'L2', 'L3'].map((n, j) => `<div class="bs-bar"><span>${n}</span><i style="width:${100 * ph[j] / mx}%"></i><em>${f(ph[j], 1)} A</em></div>`).join('')}
+      <p>Déséquilibre : <b class="${A.des > 5 ? 'bad' : 'ok'}">${f(A.des, 1)} %</b> ${A.des > 5 ? '(> 5 % : change la phase de certaines lignes mono)' : '(≤ 5 % : OK)'}</p>${exo() ? '<p class="es-small">En exercice, équilibre toi-même avec les menus « Phase ».</p>' : '<button data-act="bal">Équilibrer automatiquement</button>'}<p class="es-small">Déséquilibre = (I max − I min) / I max, courants par ligne avant ks du tableau.</p></div>`}</div>
+      ${exo() ? `<div class="es-act"><button class="es-valid" data-act="check">Vérifier mes cases</button><button data-act="show">Voir la correction</button><button data-act="clear">Effacer mes réponses</button></div><div class="bs-score"></div>` : ''}`;
+    if (exo() && S.checked) score();
+  }
+  function score() {
+    const ids = [...root.querySelectorAll('[data-a]')].map(e => e.dataset.a), good = ids.filter(id => id === 'src' ? S.ans.src === source(all().St) : checkVal(num(S.ans[id] ?? ''), expected(id), 0.02)).length;
+    const A = all(), balOk = S.sc.mono || A.des <= 5;
+    root.querySelector('.bs-score').innerHTML = `<b>${good} / ${ids.length} cases justes</b>${S.sc.mono ? '' : balOk ? ' · <span class="ok">phases équilibrées</span>' : ' · <span class="bad">phases déséquilibrées (> 5 %)</span>'}${good === ids.length && balOk ? ' — <span class="ok">bilan parfait, comme attendu dans la grille.</span>' : ' — corrige les cases rouges (tolérance 2 %).'}`;
+  }
+
+  /* ---------- Événements ---------- */
+  function setP(path, v) { const p = path.split('.'); if (p.length === 1) { S.sc[p[0]] = v; return; } const g = S.sc.groups[+p[0]]; if (p.length === 2) g[p[1]] = v; else g.rows[+p[1]][p[2]] = v; }
+  root.addEventListener('input', e => {
+    const t = e.target;
+    if (t.dataset.p && t.tagName === 'INPUT') { setP(t.dataset.p, t.value); save(); clearTimeout(root._t); root._t = setTimeout(() => { const pos = t.selectionStart, p = t.dataset.p; render(); const n = root.querySelector(`[data-p="${p}"]`); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } }, 350); }
+    if (t.dataset.a && t.tagName === 'INPUT') { S.ans[t.dataset.a] = t.value; t.classList.remove('good', 'bad'); save(); }
+  });
+  root.addEventListener('change', e => {
+    const t = e.target;
+    if (t.matches('[data-scen]')) { const v = t.value; S = fresh(v, v === 'random' ? genRandom() : SCEN[v]); save(); render(); return; }
+    if (t.dataset.p && t.tagName === 'SELECT') { setP(t.dataset.p, t.value); save(); render(); }
+    if (t.dataset.a === 'src') { S.ans.src = t.value; save(); }
+  });
+  root.addEventListener('focusin', e => { const id = e.target.dataset && e.target.dataset.f; if (id) showFx(id); });
+  root.addEventListener('click', e => {
+    const td = e.target.closest('td[data-f]'); if (td) showFx(td.dataset.f);
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.mode) { S.mode = b.dataset.mode; S.checked = false; save(); render(); return; }
+    if (b.dataset.add) { const g = S.sc.groups[+b.dataset.add]; g.rows.push(R('', 1, '', 1, 1, 1, 1, S.sc.mono ? 'L1' : 'tri')); save(); render(); return; }
+    if (b.dataset.del) { const [gi, ri] = b.dataset.del.split('.').map(Number), g = S.sc.groups[gi]; g.rows.splice(ri, 1); if (!g.rows.length) S.sc.groups.splice(gi, 1); if (!S.sc.groups.length) S.sc.groups.push({ name: 'Tableau 1', ks: 1, rows: [R('', 1, '', 1, 1, 1, 1, 'tri')] }); S.ans = {}; save(); render(); return; }
+    const a = b.dataset.act;
+    if (a === 'addg') { S.sc.groups.push({ name: 'Tableau ' + (S.sc.groups.length + 1), ks: 1, rows: [R('', 1, '', 1, 1, 1, 1, S.sc.mono ? 'L1' : 'tri')] }); save(); render(); }
+    if (a === 'reset') { S = fresh(S.id, S.id === 'random' ? genRandom() : SCEN[S.id]); save(); render(); }
+    if (a === 'check') { S.checked = true; save(); render(); }
+    if (a === 'clear') { S.ans = {}; S.checked = false; save(); render(); }
+    if (a === 'show') { root.querySelectorAll('[data-a]').forEach(i => { const id = i.dataset.a, v = id === 'src' ? source(all().St) : (Math.round(expected(id) * 1000) / 1000); S.ans[id] = id === 'src' ? v : String(v).replace('.', ','); }); S.checked = true; save(); render(); }
+    if (a === 'bal') balance();
+    if (a === 'csv') csv();
+  });
+  function showFx(id) {
+    const box = root.querySelector('.bs-fxv'); if (!box) return;
+    let t = formula(id); if (exo() && id !== 'gks' && !id.startsWith('gks') && id !== 'src') t = t.replace(/ = [^=]*$/, ' = ?');
+    box.textContent = t;
+  }
+  function balance() {
+    const items = []; S.sc.groups.forEach((g, gi) => g.rows.forEach((r, ri) => { if (r.ph !== 'tri') items.push([gi, ri, rowCalc(r, false).i]); }));
+    items.sort((a, b) => b[2] - a[2]);
+    const A = all(), base = [0, 0, 0]; S.sc.groups.forEach((g, gi) => g.rows.forEach((r, ri) => { if (r.ph === 'tri') { const i = A.groups[gi].rows[ri].i; base.forEach((_, j) => base[j] += i); } }));
+    items.forEach(([gi, ri, i]) => { const j = base.indexOf(Math.min(...base)); base[j] += i; S.sc.groups[gi].rows[ri].ph = ['L1', 'L2', 'L3'][j]; });
+    save(); render();
+  }
+  function csv() {
+    const A = all(), L = [['Tableau', 'Désignation', 'Qté', 'Pn (kW)', 'η', 'cos φ', 'ku', 'ks', 'Phase', 'Pabs (kW)', 'P (kW)', 'Q (kvar)', 'S (kVA)', 'I (A)']];
+    const n = x => String(Math.round(x * 1000) / 1000).replace('.', ',');
+    S.sc.groups.forEach((g, gi) => { g.rows.forEach((r, ri) => { const c = A.groups[gi].rows[ri]; L.push([g.name, r.n, r.q, r.pn, r.eta, r.cos, r.ku, r.ks, S.sc.mono ? 'mono' : r.ph, n(c.pabs), n(c.p), n(c.q), n(c.s), n(c.i)]); }); const G = A.groups[gi]; L.push([g.name + ' (total, ks ' + g.ks + ')', '', '', '', '', '', '', '', '', '', n(G.Pg), n(G.Qg), n(G.Sg), n(G.Ig)]); });
+    L.push(['TOTAL × ks général × réserve', '', '', '', '', '', '', '', '', '', n(A.Pt), n(A.Qt), n(A.St), n(A.It)]);
+    const txt = '﻿' + L.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' })); a.download = 'bilan-de-puissance.csv'; document.body.appendChild(a); a.click(); a.remove();
+  }
+  render();
+})();
 </script></body></html>
